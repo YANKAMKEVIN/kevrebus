@@ -1,194 +1,310 @@
 package dev.kevin.kevrebus.scene
 
-import dev.kevin.kevrebus.domain.model.Bus
-import dev.kevin.kevrebus.domain.model.Dir
-import dev.kevin.kevrebus.domain.model.Level
-import kotlin.math.PI
-import kotlin.math.floor
-import kotlin.math.min
-import kotlin.math.sin
+import dev.kevin.kevrebus.domain.model.Glyph
+import dev.kevin.kevrebus.domain.model.Puzzle
+import dev.kevin.kevrebus.domain.model.RebusKind
+import dev.kevin.kevrebus.domain.model.TileMode
 
-data class Pt(
+/** Un rectangle en pixels. */
+data class Rect(
     val x: Float,
     val y: Float,
+    val w: Float,
+    val h: Float,
+) {
+    val cx: Float get() = x + w / 2
+
+    val cy: Float get() = y + h / 2
+
+    fun contains(
+        px: Float,
+        py: Float,
+    ): Boolean = px >= x && px <= x + w && py >= y && py <= y + h
+
+    /** Rectangle entre celui-ci (t = 0) et [other] (t = 1). */
+    fun lerp(
+        other: Rect,
+        t: Float,
+    ): Rect = Rect(x + (other.x - x) * t, y + (other.y - y) * t, w + (other.w - w) * t, h + (other.h - h) * t)
+}
+
+/** Un dessin, une lettre ou un nombre du rébus, au-dessus des cases du morceau [part]. */
+data class GlyphCell(
+    val part: Int,
+    val glyph: Glyph,
+    val rect: Rect,
 )
 
-/** Où et comment dessiner un minibus : centre, cap (degrés, 0 = nez en haut), taille d'une case, opacité. */
-data class Placement(
-    val x: Float,
-    val y: Float,
-    val angle: Float,
-    val cell: Float,
-    val alpha: Float,
+/** Un texte posé sur le plateau : un mot donné en clair, ou un « + » entre deux dessins ([part] = -1). */
+data class TextCell(
+    val part: Int,
+    val text: String,
+    val rect: Rect,
 )
 
 /**
- * Géométrie du plateau pour une surface de [width] x [height] pixels. De haut en bas, toujours au même
- * endroit : le quai (les minibus y entrent par le haut, nez vers la file), la file des voyageurs en
- * serpentin sur deux rangs, puis la cour.
+ * Géométrie du plateau pour une surface de [width] x [height] pixels ([density] pixels par dp).
+ * En haut, le rébus : chaque morceau caché montre ses dessins au-dessus de ses cases, les petits mots
+ * s'écrivent en clair sur la ligne des cases, et le tout passe à la ligne puis rapetisse jusqu'à tenir.
+ * En bas, le plateau des tuiles, en rangées centrées.
  */
 class BoardGeometry(
     val width: Float,
     val height: Float,
-    private val level: Level,
+    val density: Float,
+    private val puzzle: Puzzle,
 ) {
-    private val margin = width * MARGIN
-    val quayHeight: Float = height * QUAY_SHARE
-    val queueHeight: Float = height * QUEUE_SHARE
+    private val margin = MARGIN_DP * density
+    val rebusHeight: Float = height * REBUS_SHARE
 
-    /** Taille d'une case de minibus à quai. */
-    val quayCell: Float = min(width / (level.slots * BAY_PITCH + 0.5f), quayHeight / (MAX_LEN + 0.15f))
+    val glyphs: List<GlyphCell>
+    val texts: List<TextCell>
+    val slots: List<Rect>
+    val slotFont: Float
+    val glyphSize: Float
 
-    /** Diamètre d'un voyageur. */
-    val token: Float = min(width / TOKENS_ACROSS, queueHeight / (QUEUE_ROWS + 0.3f))
-    private val tokenPitch = token * TOKEN_PITCH
-    val perRow: Int = floor((width - 2 * margin) / tokenPitch).toInt().coerceAtLeast(1)
+    val tiles: List<Rect>
+    val tileFont: Float
 
-    /** Voyageurs de la file dessinés (les suivants sont comptés). */
-    val visible: Int = perRow * QUEUE_ROWS
+    /** Vrai si tout tient sans déborder (sinon on a dessiné à la plus petite taille permise). */
+    val fitted: Boolean
 
-    val yardTopLimit: Float = quayHeight + queueHeight
-
-    /** Taille d'une case de la cour. */
-    val cell: Float =
-        min(
-            min((width - 2 * margin) / level.width, (height - yardTopLimit - margin) / level.height),
-            width * MAX_CELL,
-        )
-    val yardWidth: Float = cell * level.width
-    val yardHeight: Float = cell * level.height
-    val yardLeft: Float = (width - yardWidth) / 2
-    val yardTop: Float = yardTopLimit + (height - yardTopLimit - margin - yardHeight) / 2
-
-    fun slotX(slot: Int): Float {
-        val pitch = quayCell * BAY_PITCH
-        return width / 2 + (slot - (level.slots - 1) / 2f) * pitch
-    }
-
-    /** Centre du minibus [bus] garé dans la cour. */
-    fun yardCenter(bus: Bus): Pt {
-        val w = if (bus.dir.horizontal) bus.len else 1
-        val h = if (bus.dir.horizontal) 1 else bus.len
-        return Pt(yardLeft + (bus.x + w / 2f) * cell, yardTop + (bus.y + h / 2f) * cell)
-    }
-
-    private fun dockedY(bus: Bus): Float = quayCell * QUAY_PAD + bus.len * quayCell / 2
-
-    fun placement(
-        bus: Bus,
-        pose: BusPose,
-    ): Placement =
-        when (pose.phase) {
-            BusPhase.YARD -> parked(bus, if (pose.bump < 0) 0f else sin(pose.bump * PI.toFloat()) * BUMP * cell)
-            BusPhase.EXITING ->
-                if (pose.progress < EXIT_SPLIT) {
-                    val t = easeIn(pose.progress / EXIT_SPLIT)
-                    parked(bus, t * exitDistance(bus)).copy(alpha = (1f - (t - FADE_FROM) / (1f - FADE_FROM)).coerceIn(0f, 1f))
-                } else {
-                    val t = easeOut((pose.progress - EXIT_SPLIT) / (1f - EXIT_SPLIT))
-                    val from = -bus.len * quayCell
-                    Placement(slotX(pose.slot), from + (dockedY(bus) - from) * t, NOSE_DOWN, quayCell, (t * 3).coerceAtMost(1f))
-                }
-            BusPhase.DOCKED -> Placement(slotX(pose.slot), dockedY(bus), NOSE_DOWN, quayCell, 1f)
-            BusPhase.LEAVING -> {
-                val t = easeIn(pose.progress)
-                val to = -bus.len * quayCell
-                Placement(slotX(pose.slot), dockedY(bus) + (to - dockedY(bus)) * t, NOSE_DOWN, quayCell, 1f)
-            }
-            BusPhase.GONE -> Placement(slotX(pose.slot), -bus.len * quayCell, NOSE_DOWN, quayCell, 0f)
+    init {
+        var k = 1f
+        var layout = layoutRebus(k)
+        while (layout == null && k > MIN_SCALE) {
+            k *= SCALE_STEP
+            layout = layoutRebus(k)
         }
+        val done = layout ?: requireNotNull(layoutRebus(k, force = true))
+        glyphs = done.glyphs
+        texts = done.texts
+        slots = done.slots
+        slotFont = done.font
+        glyphSize = done.glyph
 
-    private fun parked(
-        bus: Bus,
-        forward: Float,
-    ): Placement {
-        val c = yardCenter(bus)
-        return Placement(c.x + bus.dir.dx * forward, c.y + bus.dir.dy * forward, angleOf(bus.dir), cell, 1f)
+        var t = 1f
+        var tray = layoutTray(t)
+        while (tray == null && t > MIN_TILE_SCALE) {
+            t = maxOf(MIN_TILE_SCALE, t * SCALE_STEP)
+            tray = layoutTray(t)
+        }
+        val trayDone = tray ?: requireNotNull(layoutTray(t, force = true))
+        tiles = trayDone.first
+        tileFont = trayDone.second
+        fitted = layout != null && tray != null
     }
 
-    /** Distance pour sortir entièrement de la cour. */
-    private fun exitDistance(bus: Bus): Float {
-        val front = bus.front()
-        val cells =
-            when (bus.dir) {
-                Dir.N -> front.y
-                Dir.S -> level.height - 1 - front.y
-                Dir.W -> front.x
-                Dir.E -> level.width - 1 - front.x
+    /** Où dessiner la tuile dans la pose [pose] (entre le plateau et une case). */
+    fun tileRect(
+        id: Int,
+        pose: TilePose,
+    ): Rect {
+        val a = if (pose.from >= 0) slots[pose.from] else tiles[id]
+        val b = if (pose.to >= 0) slots[pose.to] else tiles[id]
+        return a.lerp(b, ease(pose.progress))
+    }
+
+    private class Item(
+        val part: Int,
+        val width: Float,
+        val glue: Boolean,
+        val glyphs: List<Glyph> = emptyList(),
+        val slotWidths: List<Float> = emptyList(),
+        val text: String = "",
+    ) {
+        val hidden: Boolean get() = slotWidths.isNotEmpty()
+    }
+
+    private class RebusLayout(
+        val glyphs: MutableList<GlyphCell>,
+        val texts: MutableList<TextCell>,
+        val slots: MutableList<Rect>,
+        val font: Float,
+        val glyph: Float,
+    )
+
+    /** Les tailles du rébus à l'échelle [k]. */
+    private inner class Metrics(
+        k: Float,
+    ) {
+        val d = density * k
+        val glyph = GLYPH_DP * d
+        val slotH = SLOT_DP * d
+        val font = slotH * FONT_SHARE
+        val charW = font * CHAR_SHARE
+        val pad = PAD_DP * d
+        val small = SMALL_GAP_DP * d
+        val rowGap = ROW_GAP_DP * d
+        val fullRow = glyph + LANE_GAP_DP * d + slotH
+
+        fun gap(item: Item): Float = if (item.glue) small else charW
+
+        fun rowHeight(row: List<Item>): Float = if (row.any { it.hidden }) fullRow else slotH
+    }
+
+    private fun items(m: Metrics): List<Item> {
+        val rebus = puzzle.rebus
+        val items = ArrayList<Item>()
+        rebus.parts.forEachIndexed { i, p ->
+            if (p.hidden) {
+                if (rebus.kind == RebusKind.WORD && i > 0) items += Item(-1, m.font * PLUS_SHARE, true, text = "+")
+                val widths =
+                    when (rebus.mode) {
+                        TileMode.CHUNK -> listOf(maxOf(m.slotH * MIN_SLOT_RATIO, p.text.length * m.charW + 2 * m.pad))
+                        TileMode.LETTER -> List(p.text.length) { m.slotH * LETTER_RATIO }
+                    }
+                val slotsW = widths.sum() + m.small * (widths.size - 1)
+                val glyphsW = p.glyphs.size * m.glyph + m.small * (p.glyphs.size - 1)
+                items += Item(i, maxOf(slotsW, glyphsW), p.glue || rebus.kind == RebusKind.WORD, p.glyphs, widths)
+            } else {
+                items += Item(i, p.text.length * m.charW, p.glue, text = p.text)
             }
-        return (cells + bus.len) * cell
+        }
+        return items
     }
 
-    /** Position du voyageur de rang [k] dans la file (0 = tête), fractionnaire pendant que la file avance. */
-    fun queuePoint(k: Float): Pt {
-        val clamped = k.coerceAtLeast(0f)
-        val i = floor(clamped).toInt()
-        val a = queueSlot(i)
-        val b = queueSlot(i + 1)
-        val t = clamped - i
-        return Pt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+    /** Range les morceaux en lignes qui tiennent dans [avail]. */
+    private fun rows(
+        items: List<Item>,
+        m: Metrics,
+        avail: Float,
+    ): List<List<Item>> {
+        val rows = ArrayList<MutableList<Item>>()
+        var used = 0f
+        for (item in items) {
+            if (rows.isEmpty() || used + m.gap(item) + item.width > avail) {
+                rows += mutableListOf(item)
+                used = item.width
+            } else {
+                rows.last() += item
+                used += m.gap(item) + item.width
+            }
+        }
+        return rows
     }
 
-    private fun queueSlot(i: Int): Pt {
-        val row = i / perRow
-        val col = i % perRow
-        val span = (perRow - 1) * tokenPitch
-        val left = (width - span) / 2
-        val x = if (row % 2 == 0) left + col * tokenPitch else left + span - col * tokenPitch
-        return Pt(x, quayHeight + token * QUEUE_PAD + row * token * ROW_PITCH)
+    private fun layoutRebus(
+        k: Float,
+        force: Boolean = false,
+    ): RebusLayout? {
+        val m = Metrics(k)
+        val items = items(m)
+        val avail = width - 2 * margin
+        if (!force && items.any { it.width > avail }) return null
+        val rows = rows(items, m, avail)
+        val total = rows.sumOf { m.rowHeight(it).toDouble() }.toFloat() + m.rowGap * (rows.size - 1)
+        if (!force && total > rebusHeight - 2 * margin) return null
+        val out = RebusLayout(ArrayList(), ArrayList(), ArrayList(), m.font, m.glyph)
+        var top = (rebusHeight - total) / 2
+        rows.forEach { row ->
+            place(row, top, m, out)
+            top += m.rowHeight(row) + m.rowGap
+        }
+        return out
     }
 
-    /** Position à l'écran du siège [seat] d'un minibus à quai (il y est garé nez en bas : l'arrière est en haut). */
-    fun seat(
-        bus: Bus,
-        slot: Int,
-        seat: Int,
-    ): Pt {
-        val local = seatLocal(bus.len, seat, quayCell)
-        return Pt(slotX(slot) - local.x, dockedY(bus) - local.y)
+    /** Pose une ligne du rébus, centrée, à partir de [top]. */
+    private fun place(
+        row: List<Item>,
+        top: Float,
+        m: Metrics,
+        out: RebusLayout,
+    ) {
+        val rowW = row.sumOf { it.width.toDouble() }.toFloat() + row.drop(1).sumOf { m.gap(it).toDouble() }.toFloat()
+        var x = (width - rowW) / 2
+        val lane = top + m.rowHeight(row) - m.slotH
+        row.forEachIndexed { j, item ->
+            if (j > 0) x += m.gap(item)
+            when {
+                item.hidden -> {
+                    val gw = item.glyphs.size * m.glyph + m.small * (item.glyphs.size - 1)
+                    var gx = x + (item.width - gw) / 2
+                    item.glyphs.forEach { g ->
+                        out.glyphs += GlyphCell(item.part, g, Rect(gx, top, m.glyph, m.glyph))
+                        gx += m.glyph + m.small
+                    }
+                    val sw = item.slotWidths.sum() + m.small * (item.slotWidths.size - 1)
+                    var sx = x + (item.width - sw) / 2
+                    item.slotWidths.forEach { w ->
+                        out.slots += Rect(sx, lane, w, m.slotH)
+                        sx += w + m.small
+                    }
+                }
+                item.part < 0 -> out.texts += TextCell(-1, item.text, Rect(x, top, item.width, m.glyph))
+                else -> out.texts += TextCell(item.part, item.text, Rect(x, lane, item.width, m.slotH))
+            }
+            x += item.width
+        }
+    }
+
+    private fun layoutTray(
+        k: Float,
+        force: Boolean = false,
+    ): Pair<List<Rect>, Float>? {
+        val d = density * k
+        val tileH = TILE_DP * d
+        val font = tileH * FONT_SHARE
+        val charW = font * CHAR_SHARE
+        val pad = PAD_DP * d
+        val gap = TILE_GAP_DP * d
+        val widths = puzzle.tiles.map { maxOf(tileH, it.text.length * charW + 2 * pad) }
+        val avail = width - 2 * margin
+        val rows = ArrayList<MutableList<Int>>()
+        var used = 0f
+        widths.forEachIndexed { i, w ->
+            if (rows.isEmpty() || used + gap + w > avail) {
+                rows += mutableListOf(i)
+                used = w
+            } else {
+                rows.last() += i
+                used += gap + w
+            }
+        }
+        val trayTop = rebusHeight
+        val trayH = height - trayTop - margin
+        val total = rows.size * tileH + (rows.size - 1) * gap
+        if (!force && (total > trayH || widths.any { it > avail })) return null
+        val rects = arrayOfNulls<Rect>(widths.size)
+        var y = trayTop + (trayH - total) / 2
+        rows.forEach { row ->
+            val rowW = row.sumOf { widths[it].toDouble() }.toFloat() + gap * (row.size - 1)
+            var x = (width - rowW) / 2
+            row.forEach { i ->
+                rects[i] = Rect(x, y, widths[i], tileH)
+                x += widths[i] + gap
+            }
+            y += tileH + gap
+        }
+        return rects.map { requireNotNull(it) } to font
     }
 
     companion object {
-        const val NOSE_DOWN = 180f
-        const val QUEUE_ROWS = 2
-        private const val MARGIN = 0.035f
-        private const val QUAY_SHARE = 0.2f
-        private const val QUEUE_SHARE = 0.165f
-        private const val BAY_PITCH = 1.3f
-        private const val MAX_LEN = 3
-        private const val TOKENS_ACROSS = 9.6f
-        private const val TOKEN_PITCH = 1.06f
-        private const val ROW_PITCH = 1.04f
-        private const val QUEUE_PAD = 0.68f
-        private const val QUAY_PAD = 0.08f
-        private const val MAX_CELL = 0.19f
-        private const val BUMP = 0.16f
-        private const val EXIT_SPLIT = 0.5f
-        private const val FADE_FROM = 0.55f
-        private const val SEAT_SPREAD = 0.42f
-        private const val SEAT_FIRST = 0.36f
-        private const val SEAT_PITCH = 0.5f
+        const val REBUS_SHARE = 0.6f
+        const val MARGIN_DP = 12f
+        const val GLYPH_DP = 72f
+        const val SLOT_DP = 48f
+        const val TILE_DP = 52f
+        const val PAD_DP = 10f
+        const val SMALL_GAP_DP = 4f
+        const val LANE_GAP_DP = 8f
+        const val ROW_GAP_DP = 14f
+        const val TILE_GAP_DP = 10f
+        const val FONT_SHARE = 0.46f
+        const val CHAR_SHARE = 0.64f
+        const val PLUS_SHARE = 1.2f
+        const val MIN_SLOT_RATIO = 1.4f
+        const val LETTER_RATIO = 0.82f
+        const val SCALE_STEP = 0.92f
+        const val MIN_SCALE = 0.35f
 
-        /**
-         * Siège [seat] dans le repère du minibus (centre à l'origine, nez vers le haut, [cell] par case) :
-         * deux sièges par rang, en partant de l'arrière.
-         */
-        fun seatLocal(
-            len: Int,
-            seat: Int,
-            cell: Float,
-        ): Pt = Pt((0.5f - seat % 2) * SEAT_SPREAD * cell, len * cell / 2 - (SEAT_FIRST + (seat / 2) * SEAT_PITCH) * cell)
+        /** Une tuile ne descend jamais sous 44 dp de haut. */
+        const val MIN_TILE_SCALE = 44f / TILE_DP
 
-        fun angleOf(dir: Dir): Float =
-            when (dir) {
-                Dir.N -> 0f
-                Dir.E -> 90f
-                Dir.S -> 180f
-                Dir.W -> 270f
-            }
-
-        fun easeIn(t: Float): Float = t * t
-
-        fun easeOut(t: Float): Float = 1f - (1f - t) * (1f - t)
+        /** Courbe douce des vols de tuiles. */
+        fun ease(t: Float): Float {
+            val c = t.coerceIn(0f, 1f)
+            return c * c * (3 - 2 * c)
+        }
     }
 }

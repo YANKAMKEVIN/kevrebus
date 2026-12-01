@@ -3,6 +3,7 @@ package dev.kevin.kevrebus.data.save
 import dev.kevin.kevrebus.domain.model.DailyProgress
 import dev.kevin.kevrebus.domain.model.GameSettings
 import dev.kevin.kevrebus.domain.model.Progress
+import dev.kevin.kevrebus.domain.session.Move
 import dev.kevin.kevrebus.domain.session.SavedRun
 import dev.kevin.kit.save.Lenient
 import dev.kevin.kit.save.SaveFormat
@@ -24,7 +25,8 @@ object ProgressFormat : SaveFormat<Progress> {
     override val migrations: Map<Int, (JsonObject) -> JsonObject> = emptyMap()
 
     private const val MAX_LEVEL = 100_000L
-    private const val MAX_MOVES = 60
+    private const val MAX_MOVES = 400
+    private const val MAX_PARTS = 64
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,12 +68,21 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
+        val moves =
+            (o["moves"] as? JsonArray)?.mapNotNull {
+                Lenient.integer(it)?.toInt()?.takeIf { code -> code >= Move.RETRY && code < Move.MAX }
+            }
+        val hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt()
+        if (moves == null || (moves.isEmpty() && hints == 0) || moves.size > MAX_MOVES) return null
         return SavedRun(
             moves = moves,
-            undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
-            hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
+            errors = Lenient.int(o["errors"], 0, MAX_COUNT, 0).toInt(),
+            hints = hints,
+            explained =
+                (o["explained"] as? JsonArray)
+                    .orEmpty()
+                    .mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { p -> p in 0 until MAX_PARTS } }
+                    .distinct(),
         )
     }
 
@@ -105,7 +116,8 @@ object ProgressFormat : SaveFormat<Progress> {
     private fun encodeRun(run: SavedRun): JsonObject =
         buildJsonObject {
             put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it)) } })
-            put("undos", run.undos)
+            put("errors", run.errors)
             put("hints", run.hints)
+            put("explained", buildJsonArray { run.explained.forEach { add(JsonPrimitive(it)) } })
         }
 }
