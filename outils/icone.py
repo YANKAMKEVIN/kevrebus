@@ -3,7 +3,7 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
+L'icône est Baba Hou, le hibou lettré mascotte (le même dessin que dans le jeu, voir
 ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
 """
 import json
@@ -19,62 +19,64 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#432818"
+BODY = "#8A5A3B"
+DARK = "#6B4129"
+BELLY = "#E9CFA3"
+FACE = "#F6E7C8"
+GOLD = "#F6B92B"
+GOLD_DEEP = "#C98207"
+RED = "#C8372D"
+GREEN = "#2E8B4A"
+ACTION = "#0D7C74"
+ACTION_LIGHT = "#39B3A8"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
+def baba_hou(saison: bool = False) -> str:
+    """Baba Hou dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
     eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+        f'<circle cx="{x}" cy="46" r="13" fill="{FACE}"/><circle cx="{x}" cy="46" r="5.500" fill="{INK}"/>'
+        f'<circle cx="{x - 2}" cy="44" r="1.800" fill="#fff"/>'
+        f'<circle cx="{x}" cy="46" r="10.500" fill="none" stroke="{INK}" stroke-width="2.400"/>'
+        for x in (38, 62)
     )
-    garland = ""
+    tassel = (
+        f'<path d="M50 20L69 23L69 31" stroke="{GOLD}" stroke-width="1.800" fill="none" stroke-linecap="round"/>'
+        f'<ellipse cx="69" cy="33" rx="2.200" ry="3" fill="{GOLD}"/>'
+    )
+    scarf = ""
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        tassel = (
+            f'<path d="M50 20L69 23L69 29" stroke="{GOLD}" stroke-width="1.800" fill="none" stroke-linecap="round"/>'
+            f'<path d="M69 27l1.500 3.200 3.400.400-2.500 2.300.700 3.400-3.100-1.700-3.100 1.700.700-3.400-2.500-2.300 3.400-.400z" fill="{GOLD}"/>'
+        )
+        scarf = (
+            f'<path d="M28 70Q50 82 72 70L72 77Q50 89 28 77Z" fill="{RED}"/>'
+            f'<path d="M31 73.500Q50 84 69 73.500" stroke="{GOLD}" stroke-width="1.600" fill="none"/>'
+            f'<rect x="58" y="76" width="8" height="15" rx="2" fill="{RED}"/>'
+            f'<path d="M58 81H66M58 86H66" stroke="{GREEN}" stroke-width="1.600"/>'
         )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
+        '<ellipse cx="50" cy="94" rx="30" ry="4" fill="#301808" opacity=".2"/>'
+        f'<ellipse cx="41" cy="91" rx="6" ry="3.500" fill="{GOLD}"/><ellipse cx="59" cy="91" rx="6" ry="3.500" fill="{GOLD}"/>'
+        f'<ellipse cx="22" cy="64" rx="9" ry="20" fill="{DARK}" transform="rotate(15 22 64)"/>'
+        f'<ellipse cx="78" cy="64" rx="9" ry="20" fill="{DARK}" transform="rotate(-15 78 64)"/>'
+        f'<path d="M24 36L21 15L39 29Z" fill="{DARK}"/><path d="M76 36L79 15L61 29Z" fill="{DARK}"/>'
+        f'<ellipse cx="50" cy="60" rx="30" ry="32" fill="{BODY}"/>'
+        f'<ellipse cx="50" cy="73" rx="18" ry="18" fill="{BELLY}"/>'
+        f'<path d="M43 68l3 3 3-3M51 68l3 3 3-3M47 76l3 3 3-3" stroke="{BODY}" stroke-width="1.600" fill="none" stroke-linecap="round"/>'
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + f'<path d="M48.500 45Q50 43 51.500 45" stroke="{INK}" stroke-width="2.400" fill="none"/>'
+        f'<path d="M46 55L54 55L50 62Z" fill="{GOLD}" stroke="{GOLD_DEEP}" stroke-width="1" stroke-linejoin="round"/>'
+        + scarf
+        + f'<rect x="38" y="20" width="24" height="10" rx="2" fill="{INK}"/>'
+        f'<path d="M26 20L50 11L74 20L50 29Z" fill="{INK}"/>'
+        + tassel
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond bleu canard en dégradé, avec un halo clair derrière Baba Hou."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,9 +89,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Baba Hou centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{baba_hou(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +99,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Baba Hou dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +108,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Baba Hou seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 

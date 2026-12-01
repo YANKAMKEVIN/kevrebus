@@ -17,16 +17,16 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 data class HomeUiState(
-    /** Prochain niveau de la route. */
+    /** Prochain niveau du chemin. */
     val level: Int = 1,
-    /** Gare (0..5) de ce niveau. */
-    val stage: Int = 0,
+    /** Monde (0..5) de ce niveau. */
+    val world: Int = 0,
     /** Une partie est en cours sur ce niveau. */
     val inProgress: Boolean = false,
     val stars: Int = 0,
     /** Niveaux restants avant le prochain coffre. */
-    val toChest: Int = Campaign.STAGE,
-    /** Le départ du jour s'ouvre une fois les règles apprises. */
+    val toChest: Int = Campaign.CHEST,
+    /** Le proverbe du jour s'ouvre une fois les règles apprises. */
     val dailyOpen: Boolean = false,
     val dailyDone: Boolean = false,
     val streak: Int = 0,
@@ -69,7 +69,7 @@ class HomeViewModel(
         val day = today()
         return HomeUiState(
             level = p.level,
-            stage = Campaign.stage(p.level),
+            world = Campaign.world(p.level),
             inProgress = p.run != null,
             stars = p.totalStars,
             toChest = Campaign.toNextChest(p.won),
@@ -81,7 +81,7 @@ class HomeViewModel(
     }
 
     companion object {
-        /** Le départ du jour s'ouvre après ce niveau. */
+        /** Le proverbe du jour s'ouvre après ce niveau. */
         const val DAILY_FROM = 5
     }
 }

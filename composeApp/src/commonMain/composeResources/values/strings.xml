@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Rébus\net Proverbes</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_daily_locked">Proverbe du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Proverbe du jour trouvé</string>
+    <string name="home_daily_pitch">Un proverbe par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
@@ -21,93 +21,77 @@
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Mondes du chemin -->
+    <string name="world_0">Le marché des syllabes</string>
+    <string name="world_1">L’atelier des lettres</string>
+    <string name="world_2">L’arbre à palabres</string>
+    <string name="world_3">La case des anciens</string>
+    <string name="world_4">Le griot malicieux</string>
+    <string name="world_5">La grande bibliothèque</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
-    </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
+    <string name="game_daily">Proverbe du jour</string>
+    <string name="game_beyond">Au-delà du chemin</string>
+    <string name="game_word">Quel mot entends-tu ?</string>
+    <string name="game_proverb">Complète le proverbe</string>
+    <string name="slot_empty">Case %1$d, vide</string>
+    <string name="slot_filled">Case %1$d : %2$s. Touche pour la vider.</string>
+    <string name="slot_locked">Case %1$d : %2$s, révélée</string>
+    <string name="slot_wrong">pas juste</string>
+    <string name="tile_label">Tuile %1$s</string>
+    <string name="rebus_drawing">Dessin : %1$s</string>
+    <string name="rebus_letter">Lettre %1$s</string>
+    <string name="rebus_number">Nombre %1$d</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_restart">Vider</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_tap">Touche la tuile qui dit ce que montre le dessin.</string>
+    <string name="lesson_sounds">Lis les dessins à voix haute, l’un après l’autre : quel mot entends-tu ?</string>
+    <string name="lesson_fix">Une erreur ? Touche une case pleine : sa tuile revient en bas.</string>
+    <string name="lesson_hint">Bloqué ? L’ampoule explique les dessins, puis donne la réponse.</string>
+    <string name="hint_reveal">Voilà ce morceau. À toi pour la suite !</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_letters">les lettres et les chiffres qui parlent</string>
+    <string name="feature_proverbs">les proverbes en images</string>
+    <string name="feature_riddles">les devinettes du griot</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta partie est gardée, geste par geste.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
+    <string name="win_title_0">Bien lu !</string>
+    <string name="win_title_1">Trouvé !</string>
+    <string name="win_title_2">Quelle oreille !</string>
+    <string name="win_title_3">Sage comme un ancien !</string>
+    <string name="win_title_4">Bravo, lettré !</string>
+    <string name="win_title_5">C’est ça !</string>
+    <string name="win_title_6">Rébus résolu !</string>
+    <string name="win_title_7">Digne d’un griot !</string>
+    <string name="win_praise_3">Sans erreur ni indice : parfait.</string>
     <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
+    <string name="win_praise_1">Trouvé, avec un coup de pouce.</string>
+    <string name="win_meaning">Ce que ça veut dire</string>
+    <string name="win_origin">D’où ça vient</string>
+    <string name="win_chest_open">Coffre ouvert ! Une page de « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
-    <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <!-- Erreur -->
+    <string name="lost_title">Presque !</string>
+    <plurals name="lost_text">
+        <item quantity="one">Un morceau n’est pas juste : il est barré d’une croix.</item>
+        <item quantity="other">%1$d morceaux ne sont pas justes : ils sont barrés d’une croix.</item>
+    </plurals>
+    <string name="lost_retry">Réessayer</string>
+    <string name="lost_undo">Annuler la dernière tuile</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,27 +99,28 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Lis les dessins à voix haute : un chat et un pot, ça fait « chapeau ».</string>
+    <string name="how_2">Touche les tuiles pour remplir les cases dans l’ordre. Une case pleine se vide d’un toucher.</string>
+    <string name="how_3">Les lettres et les chiffres se lisent aussi : K + C = « cassé », 100 = « cent ».</string>
+    <string name="how_4">L’indice explique d’abord les dessins, puis donne le morceau si tu redemandes.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
+    <!-- Carnet des proverbes -->
+    <string name="album_title">Carnet des proverbes</string>
     <string name="album_progress">%1$d / %2$d niveaux</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
-    <string name="album_stamp_done">Tampon obtenu</string>
-    <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_stamp_done">Monde terminé</string>
+    <string name="album_stamp_todo">À découvrir</string>
+    <string name="album_found">Proverbes trouvés</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d niveau gagné au-delà du chemin.</item>
+        <item quantity="other">Et %1$d niveaux gagnés au-delà du chemin.</item>
     </plurals>
 </resources>

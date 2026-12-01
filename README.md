@@ -1,10 +1,11 @@
 # Proverbes en images (kevrebus)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Rébus en images pour retrouver des mots, puis de vrais proverbes. On lit les dessins à voix haute
+(un chat, un pot : « chapeau »), puis on touche les tuiles qui forment la réponse, case après case.
+Les lettres et les nombres parlent aussi (K + C = « cassé », 100 = « cent »). Chaque proverbe trouvé
+livre son sens et son origine. Baba Hou, le hibou lettré, guide la partie.
 
-« Proverbes en images » est un nom de travail : le nom public et l'icône restent à choisir.
+« Proverbes en images » est un nom de travail : le nom public reste à choisir.
 
 **Android** : [télécharger la dernière version](https://github.com/YANKAMKEVIN/kevrebus/releases/latest/download/kevrebus.apk)
 
@@ -13,16 +14,19 @@ l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute
 Le genre est dominé par des jeux bien faits mais plombés par la publicité. Celui-ci est aussi soigné
 et plus juste :
 
-- aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- aucune publicité, aucun achat, pas de vies, pas d'attente, pas de compte, pas de connexion ;
+- annuler, l'indice et vider les cases sont gratuits et sans limite ;
+- l'indice explique d'abord comment lire les dessins, puis donne le morceau si on redemande ;
+- une réponse fausse montre les morceaux à revoir (une croix, pas seulement du rouge) et se corrige
+  d'un toucher ;
+- les proverbes sont de vrais proverbes, avec un sens et une origine vérifiés : quand l'origine est
+  inconnue, le jeu le dit plutôt que d'en inventer une.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Contenu : 120 rébus en 6 mondes de 20 (les 4 premiers niveaux apprennent le jeu par l'action, une
+chose à la fois) : 40 mots-rébus, puis 80 proverbes, de plus en plus de tuiles leurres. Après le
+niveau 120, le chemin continue sans fin avec une autre donne. Un coffre toutes les 10 victoires
+(une page du carnet des proverbes), des nouveautés annoncées à l'avance, et un proverbe du jour, le
+même pour tous, qui fait grandir une série.
 
 ## Architecture
 
@@ -32,20 +36,22 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : rébus et dessins (en données), phonétique, règles, donne des tuiles, campagne, sauvegarde, géométrie et scène animée, déroulé d'une partie |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Tous les rébus sont vérifiés dans les tests : les dessins lus à voix haute donnent bien la réponse,
+chaque piège n'est pas une réponse, chaque donne contient les tuiles de la réponse, et chaque plateau
+tient sur un petit téléphone avec des cibles d'au moins 44 dp.
 
 ## Commandes
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (contenu, règles, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
@@ -71,5 +77,5 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
-le jeu, par synthèse et dessin en code.
+Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône, hibou et pictogrammes créés
+pour le jeu, par synthèse et dessin en code.

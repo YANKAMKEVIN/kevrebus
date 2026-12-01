@@ -25,8 +25,8 @@ object HintText {
     fun describe(glyph: Glyph): String =
         when (glyph) {
             is Glyph.Drawing -> glyph.picto.label
-            is Glyph.Letter -> "la lettre ${glyph.char}, qui se dit « ${Phonetics.spoken(glyph)} »"
-            is Glyph.Numeral -> "le nombre ${glyph.value}, qui se dit « ${Phonetics.spoken(glyph)} »"
+            is Glyph.Letter -> "la lettre ${glyph.char} (« ${Phonetics.spoken(glyph)} »)"
+            is Glyph.Numeral -> "le nombre ${glyph.value} (« ${Phonetics.spoken(glyph)} »)"
         }
 
     fun explain(
@@ -34,15 +34,13 @@ object HintText {
         part: Int,
     ): String {
         val p = rebus.parts[part]
-        val seen = p.glyphs.joinToString(", puis ") { describe(it) }
+        val seen = p.glyphs.joinToString(" puis ") { describe(it) }.replaceFirstChar { it.uppercase() }
         val how =
             when {
-                rebus.kind == RebusKind.WORD ->
-                    "Dis-le à voix haute et garde seulement le son : le mot caché ne s'écrit pas pareil."
-                p.sound.isNotEmpty() ->
-                    "Dis-le vite à voix haute : tu entends le mot caché, mais il s'écrit autrement."
-                else -> "Le mot caché, c'est son nom, tel qu'il s'écrit dans la phrase (peut-être au pluriel)."
+                rebus.kind == RebusKind.WORD -> "lis à voix haute et garde le son, pas l'orthographe."
+                p.sound.isNotEmpty() -> "dis-le vite, tu entends le mot caché, écrit autrement."
+                else -> "le mot caché, c'est ce que montre le dessin."
             }
-        return "Ici, on voit $seen. $how"
+        return "$seen : $how"
     }
 }

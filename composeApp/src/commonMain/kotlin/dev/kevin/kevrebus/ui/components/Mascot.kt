@@ -11,112 +11,137 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevrebus.ui.theme.GareColors
+import dev.kevin.kevrebus.ui.theme.OwlColors
+import dev.kevin.kevrebus.ui.theme.RebusColors
 
-/** Humeurs de Zémi, le minibus mascotte. */
-enum class Mood { HAPPY, CHEER, SAD }
+/** Humeurs de Baba Hou, le hibou mascotte. */
+enum class Mood { HAPPY, CHEER, SAD, THINK }
 
 /**
- * Zémi, le minibus jaune vu de face : ses phares sont ses yeux, sa calandre sa bouche, et sa galerie
- * déborde de bagages. Dessiné en code, il reste net à toutes les tailles et suit l'humeur du moment.
+ * Baba Hou, le hibou lettré : lunettes rondes, toque de savant et plastron clair. Dessiné en code
+ * (mêmes cotes que `outils/icone.py`), il reste net à toutes les tailles et change de pose selon
+ * l'humeur : ailes levées quand il se réjouit, regard en coin quand il réfléchit, tête basse quand
+ * c'est raté.
  */
 @Composable
 fun Mascot(
     mood: Mood,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.clearAndSetSemantics {}) { drawMascot(mood) }
+    Canvas(modifier.clearAndSetSemantics {}) { drawOwl(mood) }
 }
 
-@Suppress("LongMethod")
-private fun DrawScope.drawMascot(mood: Mood) {
-    val u = size.minDimension / UNITS
-    val left = (size.width - UNITS * u) / 2
-    val top = (size.height - UNITS * u) / 2
+private class Owl(
+    val scope: DrawScope,
+) {
+    val u = scope.size.minDimension / UNITS
+    private val left = (scope.size.width - UNITS * u) / 2
+    private val top = (scope.size.height - UNITS * u) / 2
 
     fun at(
         x: Float,
         y: Float,
     ) = Offset(left + x * u, top + y * u)
 
-    fun box(
+    fun oval(
         color: Color,
-        x: Float,
-        y: Float,
-        w: Float,
-        h: Float,
-        r: Float,
-    ) = drawRoundRect(color, at(x, y), Size(w * u, h * u), CornerRadius(r * u))
+        cx: Float,
+        cy: Float,
+        rx: Float,
+        ry: Float,
+    ) = scope.drawOval(color, at(cx - rx, cy - ry), Size(2 * rx * u, 2 * ry * u))
 
-    // Ombre au sol et roues.
-    drawOval(GareColors.Shadow, at(14f, 88f), Size(72 * u, 9 * u))
-    box(GareColors.Glass, 20f, 78f, 14f, 13f, 4f)
-    box(GareColors.Glass, 66f, 78f, 14f, 13f, 4f)
-    // Bagages sur la galerie.
-    box(MascotColors.Bundle1, 24f, 9f, 20f, 15f, 5f)
-    box(MascotColors.Bundle2, 42f, 4f, 22f, 20f, 6f)
-    box(MascotColors.Bundle3, 62f, 11f, 15f, 13f, 5f)
-    drawLine(GareColors.Ink, at(26f, 16f), at(42f, 16f), 1.6f * u, StrokeCap.Round)
-    drawLine(GareColors.Ink, at(53f, 5f), at(53f, 23f), 1.6f * u, StrokeCap.Round)
-    box(GareColors.Ink, 18f, 22f, 64f, 5f, 2.5f)
-    // Carrosserie.
-    box(MascotColors.BodyDark, 12f, 25f, 76f, 62f, 16f)
-    box(MascotColors.Body, 14.5f, 27.5f, 71f, 55f, 14f)
-    box(GareColors.White.copy(alpha = 0.35f), 19f, 30.5f, 30f, 3f, 1.5f)
-    // Pare-brise.
-    box(GareColors.Glass, 20f, 34f, 60f, 21f, 8f)
-    drawLine(GareColors.White.copy(alpha = 0.3f), at(29f, 51f), at(40f, 38f), 3.5f * u, StrokeCap.Round)
-    drawLine(GareColors.White.copy(alpha = 0.2f), at(37f, 51f), at(46f, 40f), 2f * u, StrokeCap.Round)
-    // Phares : les yeux.
-    val gaze =
-        when (mood) {
-            Mood.HAPPY -> Offset.Zero
-            Mood.CHEER -> Offset(0f, -1.6f * u)
-            Mood.SAD -> Offset(0f, 1.8f * u)
+    fun path(vararg points: Pair<Float, Float>): Path =
+        Path().apply {
+            points.forEachIndexed { i, (x, y) ->
+                val p = at(x, y)
+                if (i == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y)
+            }
+            close()
         }
-    for (x in listOf(30f, 70f)) {
-        drawCircle(MascotColors.BodyDark, 9.5f * u, at(x, 67f))
-        drawCircle(GareColors.White, 8f * u, at(x, 67f))
-        drawCircle(GareColors.Ink, 4.2f * u, at(x, 67f) + gaze)
-        drawCircle(GareColors.White, 1.5f * u, at(x - 1.6f, 65.2f) + gaze)
+
+    fun arc(
+        x1: Float,
+        y1: Float,
+        cx: Float,
+        cy: Float,
+        x2: Float,
+        y2: Float,
+        color: Color = RebusColors.Ink,
+        width: Float = 2.4f,
+    ) {
+        val p =
+            Path().apply {
+                moveTo(at(x1, y1).x, at(x1, y1).y)
+                quadraticTo(at(cx, cy).x, at(cx, cy).y, at(x2, y2).x, at(x2, y2).y)
+            }
+        scope.drawPath(p, color, style = Stroke(width * u, cap = StrokeCap.Round))
     }
-    if (mood == Mood.SAD) {
-        drawLine(GareColors.Ink, at(21f, 56.5f), at(36f, 59.5f), 2.4f * u, StrokeCap.Round)
-        drawLine(GareColors.Ink, at(79f, 56.5f), at(64f, 59.5f), 2.4f * u, StrokeCap.Round)
-    }
-    // Calandre : la bouche.
-    val mouth = Path()
-    when (mood) {
-        Mood.HAPPY -> {
-            mouth.moveTo(left + 43 * u, top + 68 * u)
-            mouth.quadraticTo(left + 50 * u, top + 76 * u, left + 57 * u, top + 68 * u)
-            drawPath(mouth, GareColors.Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round))
-        }
-        Mood.CHEER -> {
-            mouth.moveTo(left + 42 * u, top + 66 * u)
-            mouth.quadraticTo(left + 50 * u, top + 82 * u, left + 58 * u, top + 66 * u)
-            mouth.close()
-            drawPath(mouth, GareColors.Ink)
-            drawOval(MascotColors.Tongue, at(46.5f, 71f), Size(7 * u, 4.5f * u))
-        }
-        Mood.SAD -> {
-            mouth.moveTo(left + 44 * u, top + 74 * u)
-            mouth.quadraticTo(left + 50 * u, top + 68 * u, left + 56 * u, top + 74 * u)
-            drawPath(mouth, GareColors.Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round))
-        }
-    }
-    // Pare-chocs.
-    box(GareColors.Ink, 15f, 80f, 70f, 6.5f, 3.2f)
 }
 
-private object MascotColors {
-    val Body = Color(0xFFFFC62E)
-    val BodyDark = Color(0xFFC98A06)
-    val Bundle1 = Color(0xFF45ADF7)
-    val Bundle2 = Color(0xFFF06BB0)
-    val Bundle3 = Color(0xFF1E9450)
-    val Tongue = Color(0xFFFF7A6B)
+private fun DrawScope.drawOwl(mood: Mood) {
+    val o = Owl(this)
+    o.oval(RebusColors.Shadow, 50f, 94f, 30f, 4f)
+    o.oval(RebusColors.Gold, 41f, 91f, 6f, 3.5f)
+    o.oval(RebusColors.Gold, 59f, 91f, 6f, 3.5f)
+    // Ailes : levées pour la joie, tombantes pour la peine.
+    val wing =
+        when (mood) {
+            Mood.CHEER -> WING_UP
+            Mood.SAD -> WING_DOWN
+            Mood.HAPPY, Mood.THINK -> WING_REST
+        }
+    // Une aile levée pivote autour de l'épaule ; au repos, autour de son milieu.
+    val shoulder = if (mood == Mood.CHEER) 50f else 64f
+    rotate(wing, o.at(if (mood == Mood.CHEER) 28f else 22f, shoulder)) { o.oval(OwlColors.Dark, 22f, 64f, 9f, 20f) }
+    rotate(-wing, o.at(if (mood == Mood.CHEER) 72f else 78f, shoulder)) { o.oval(OwlColors.Dark, 78f, 64f, 9f, 20f) }
+    drawPath(o.path(24f to 36f, 21f to 15f, 39f to 29f), OwlColors.Dark)
+    drawPath(o.path(76f to 36f, 79f to 15f, 61f to 29f), OwlColors.Dark)
+    o.oval(OwlColors.Body, 50f, 60f, 30f, 32f)
+    o.oval(OwlColors.Belly, 50f, 73f, 18f, 18f)
+    listOf(43f to 68f, 51f to 68f, 47f to 76f).forEach { (x, y) ->
+        o.arc(x, y, x + 3f, y + 4f, x + 6f, y, OwlColors.Body, 1.6f)
+    }
+    drawEyes(o, mood)
+    // Bec : fermé, ou ouvert quand il se réjouit.
+    drawPath(o.path(46f to 55f, 54f to 55f, 50f to 62f), RebusColors.Gold)
+    if (mood == Mood.CHEER) drawPath(o.path(47f to 60f, 53f to 60f, 50f to 65f), RebusColors.GoldDeep)
+    // Toque de savant et son pompon.
+    drawRoundRect(RebusColors.Ink, o.at(38f, 20f), Size(24 * o.u, 10 * o.u), CornerRadius(2 * o.u))
+    drawPath(o.path(26f to 20f, 50f to 11f, 74f to 20f, 50f to 29f), RebusColors.Ink)
+    drawLine(RebusColors.Gold, o.at(50f, 20f), o.at(69f, 23f), 1.8f * o.u, StrokeCap.Round)
+    drawLine(RebusColors.Gold, o.at(69f, 23f), o.at(69f, 31f), 1.8f * o.u, StrokeCap.Round)
+    o.oval(RebusColors.Gold, 69f, 33f, 2.2f, 3f)
+}
+
+private fun DrawScope.drawEyes(
+    o: Owl,
+    mood: Mood,
+) {
+    val look =
+        when (mood) {
+            Mood.THINK -> Offset(2.2f * o.u, -2f * o.u)
+            Mood.SAD -> Offset(0f, 2.5f * o.u)
+            Mood.HAPPY, Mood.CHEER -> Offset.Zero
+        }
+    for (x in listOf(38f, 62f)) {
+        drawCircle(OwlColors.Face, 13 * o.u, o.at(x, 46f))
+        if (mood == Mood.CHEER) {
+            // Yeux plissés de joie.
+            o.arc(x - 5f, 48f, x, 41f, x + 5f, 48f, width = 2.8f)
+        } else {
+            drawCircle(RebusColors.Ink, 5.5f * o.u, o.at(x, 46f) + look)
+            drawCircle(RebusColors.White, 1.8f * o.u, o.at(x - 2f, 44f) + look)
+        }
+        if (mood == Mood.SAD) o.arc(x - 8f, 38f, x, 41f, x + 8f, 38f, width = 2.4f)
+        drawCircle(RebusColors.Ink, 10.5f * o.u, o.at(x, 46f), style = Stroke(2.4f * o.u))
+    }
+    o.arc(48.5f, 45f, 50f, 43f, 51.5f, 45f)
 }
 
 private const val UNITS = 100f
+private const val WING_REST = 15f
+private const val WING_UP = 120f
+private const val WING_DOWN = 4f

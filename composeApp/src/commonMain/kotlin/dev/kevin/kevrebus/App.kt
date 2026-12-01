@@ -13,7 +13,7 @@ import dev.kevin.kevrebus.ui.components.LocalAnimated
 import dev.kevin.kevrebus.ui.components.LocalUiFeedback
 import dev.kevin.kevrebus.ui.navigation.AppNavHost
 import dev.kevin.kevrebus.ui.navigation.LocalEdgeSwipeBack
-import dev.kevin.kevrebus.ui.theme.GareTheme
+import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kit.ui.PlatformServices
 import org.koin.compose.koinInject
 
@@ -31,7 +31,7 @@ fun App(
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { controller.onBackground(true) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { controller.onBackground(false) }
-    GareTheme {
+    RebusTheme {
         CompositionLocalProvider(
             LocalUiFeedback provides controller::uiTap,
             LocalEdgeSwipeBack provides services.edgeSwipeBack,

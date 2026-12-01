@@ -1,19 +1,19 @@
 package dev.kevin.kevrebus.ui
 
 import androidx.compose.ui.graphics.Color
-import dev.kevin.kevrebus.domain.model.Dest
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.colors
-import dev.kevin.kevrebus.ui.theme.glyph
+import dev.kevin.kevrebus.art.Ink
+import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.color
 import kotlin.math.cbrt
 import kotlin.math.pow
 import kotlin.math.sqrt
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des pictogrammes,
- * et destinations qui restent distinctes pour les trois daltonismes (simulation de Machado, 2009).
+ * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des pastilles,
+ * et états des cases qui restent distincts pour les trois daltonismes (simulation de Machado, 2009).
  */
 class PaletteTest {
     private fun linear(c: Float): Double = if (c <= 0.04045f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
@@ -55,15 +55,17 @@ class PaletteTest {
     fun `les textes ont un contraste suffisant sur leurs fonds`() {
         val pairs =
             listOf(
-                "encre sur papier" to (GareColors.Ink to GareColors.Paper),
-                "encre sur sable" to (GareColors.Ink to GareColors.Sand),
-                "encre sur sable fonce" to (GareColors.Ink to GareColors.SandDeep),
-                "encre sur jaune" to (GareColors.Ink to GareColors.Sun),
-                "encre douce sur papier" to (GareColors.InkSoft to GareColors.Paper),
-                "encre douce sur sable" to (GareColors.InkSoft to GareColors.Sand),
-                "encre douce sur sable fonce" to (GareColors.InkSoft to GareColors.SandDeep),
-                "blanc sur son contour de bouton" to (GareColors.White to GareColors.ActionDeep),
-                "blanc sur le voile" to (GareColors.White to Color(0xFF2A1608)),
+                "encre sur papier" to (RebusColors.Ink to RebusColors.Paper),
+                "encre sur creme" to (RebusColors.Ink to RebusColors.Cream),
+                "encre sur creme fonce" to (RebusColors.Ink to RebusColors.CreamDeep),
+                "encre sur or" to (RebusColors.Ink to RebusColors.Gold),
+                "encre sur case" to (RebusColors.Ink to RebusColors.Slot),
+                "encre douce sur papier" to (RebusColors.InkSoft to RebusColors.Paper),
+                "encre douce sur creme" to (RebusColors.InkSoft to RebusColors.Cream),
+                "encre douce sur creme fonce" to (RebusColors.InkSoft to RebusColors.CreamDeep),
+                "blanc sur l'action" to (RebusColors.White to RebusColors.Action),
+                "blanc sur son contour de bouton" to (RebusColors.White to RebusColors.ActionDeep),
+                "blanc sur le voile" to (RebusColors.White to Color(0xFF2A1608)),
             )
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
@@ -72,37 +74,39 @@ class PaletteTest {
     }
 
     @Test
-    fun `chaque pictogramme se lit sur sa couleur et sur sa pastille blanche`() {
-        Dest.entries.forEach { dest ->
-            val onColor = contrast(dest.glyph, dest.colors.main)
-            val onBadge = contrast(dest.colors.dark, GareColors.White)
-            assertTrue(onColor >= GLYPH_CONTRAST, "$dest sur sa couleur : $onColor")
-            assertTrue(onBadge >= GLYPH_CONTRAST, "$dest sur sa pastille : $onBadge")
+    fun `les signes des cases se lisent sur leur pastille`() {
+        listOf(RebusColors.Danger, RebusColors.Reveal).forEach { badge ->
+            assertTrue(contrast(RebusColors.White, badge) >= GLYPH_CONTRAST, "blanc sur $badge")
+            assertTrue(contrast(badge, RebusColors.Cream) >= GLYPH_CONTRAST, "$badge sur le creme")
         }
     }
 
     @Test
-    fun `les destinations restent distinctes pour les trois daltonismes`() {
+    fun `les etats d'une case restent distincts pour les trois daltonismes`() {
+        val states =
+            mapOf(
+                "attente" to RebusColors.SlotLine,
+                "faux" to RebusColors.Danger,
+                "revele" to RebusColors.Reveal,
+                "action" to RebusColors.Action,
+            )
         val views = mapOf("vision courante" to NORMAL, "protanopie" to PROTAN, "deuteranopie" to DEUTAN, "tritanopie" to TRITAN)
         views.forEach { (view, matrix) ->
-            val seen = Dest.entries.associateWith { lab(simulate(it.colors.main, matrix)) }
-            for (a in Dest.entries) {
-                for (b in Dest.entries) {
-                    if (a.ordinal < b.ordinal) {
-                        val d = distance(seen.getValue(a), seen.getValue(b))
-                        assertTrue(d >= MIN_DISTANCE, "$view : $a et $b trop proches ($d)")
-                    }
+            val seen = states.mapValues { lab(simulate(it.value, matrix)) }
+            val names = states.keys.toList()
+            for (i in names.indices) {
+                for (j in i + 1 until names.size) {
+                    val d = distance(seen.getValue(names[i]), seen.getValue(names[j]))
+                    assertTrue(d >= MIN_DISTANCE, "$view : ${names[i]} et ${names[j]} trop proches ($d)")
                 }
             }
         }
     }
 
     @Test
-    fun `aucune destination ne ressemble a la couleur d'action`() {
-        Dest.entries.forEach { dest ->
-            val d = distance(lab(rgb(dest.colors.main)), lab(rgb(GareColors.Action)))
-            assertTrue(d >= MIN_DISTANCE, "$dest trop proche du turquoise ($d)")
-        }
+    fun `les encres des dessins se convertissent sans perte`() {
+        assertEquals(RebusColors.Ink.copy(alpha = 1f).red, Ink.OUTLINE.color.red, 0.05f)
+        assertEquals(1f, Ink.WHITE.color.alpha)
     }
 
     private companion object {

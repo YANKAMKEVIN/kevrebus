@@ -45,8 +45,8 @@ import dev.kevin.kevrebus.resources.settings_version
 import dev.kevin.kevrebus.ui.components.AppButton
 import dev.kevin.kevrebus.ui.components.MenuScaffold
 import dev.kevin.kevrebus.ui.components.Panel
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.GareTheme
+import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -79,22 +79,22 @@ fun SettingsScreenContent(
                         .testTag("vibrations"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(stringResource(Res.string.settings_haptics), style = GareTheme.type.bodyStrong, modifier = Modifier.weight(1f))
+                    Text(stringResource(Res.string.settings_haptics), style = RebusTheme.type.bodyStrong, modifier = Modifier.weight(1f))
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = GareColors.Action, checkedThumbColor = GareColors.White),
+                        colors = SwitchDefaults.colors(checkedTrackColor = RebusColors.Action, checkedThumbColor = RebusColors.White),
                     )
                 }
             }
             Panel(Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.how_title), style = GareTheme.type.heading, modifier = Modifier.semantics { heading() })
+                Text(stringResource(Res.string.how_title), style = RebusTheme.type.heading, modifier = Modifier.semantics { heading() })
                 listOf(Res.string.how_1, Res.string.how_2, Res.string.how_3, Res.string.how_4).forEach {
-                    Text(stringResource(it), style = GareTheme.type.body)
+                    Text(stringResource(it), style = RebusTheme.type.body)
                 }
             }
             Panel(Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.settings_fair), style = GareTheme.type.body)
+                Text(stringResource(Res.string.settings_fair), style = RebusTheme.type.body)
             }
             AppButton(
                 stringResource(if (state.isResetArmed) Res.string.settings_reset_confirm else Res.string.settings_reset),
@@ -104,7 +104,7 @@ fun SettingsScreenContent(
             )
             Text(
                 stringResource(Res.string.settings_version, state.version),
-                style = GareTheme.type.caption,
+                style = RebusTheme.type.caption,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -119,15 +119,15 @@ private fun Volume(
     tag: String,
     onChange: (Float) -> Unit,
 ) {
-    Text(label, style = GareTheme.type.bodyStrong)
+    Text(label, style = RebusTheme.type.bodyStrong)
     Slider(
         value = value,
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = GareColors.Action,
-                activeTrackColor = GareColors.Action,
-                inactiveTrackColor = GareColors.SandLine,
+                thumbColor = RebusColors.Action,
+                activeTrackColor = RebusColors.Action,
+                inactiveTrackColor = RebusColors.CreamLine,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

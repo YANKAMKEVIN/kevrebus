@@ -4,258 +4,240 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.translate
-import dev.kevin.kevrebus.domain.model.Bus
-import dev.kevin.kevrebus.domain.model.Dest
-import dev.kevin.kevrebus.domain.model.Level
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.unit.Density
+import dev.kevin.kevrebus.domain.model.GameState
+import dev.kevin.kevrebus.domain.model.Glyph
 import dev.kevin.kevrebus.scene.BoardGeometry
-import dev.kevin.kevrebus.scene.Placement
-import dev.kevin.kevrebus.ui.theme.DestColors
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.colors
-import dev.kevin.kevrebus.ui.theme.glyph
+import dev.kevin.kevrebus.scene.BoardScene
+import dev.kevin.kevrebus.scene.Rect
+import dev.kevin.kevrebus.ui.theme.RebusColors
 import kotlin.math.PI
-import kotlin.math.cos
 import kotlin.math.sin
 
-/** Le décor fixe : le quai et ses places, le couloir de la file, la cour et ses étals. */
-fun DrawScope.drawStation(
+/** De quoi écrire sur le plateau : le mesureur de texte, le style de base et la densité de l'écran. */
+class BoardText(
+    val measurer: TextMeasurer,
+    val style: TextStyle,
+    val density: Density,
+)
+
+/** Ce que l'image doit souligner en plus de la scène : le morceau de l'indice, et son battement (0..1). */
+class BoardMarks(
+    val hintPart: Int?,
+    val beat: Float,
+)
+
+/** Dessine tout le plateau à l'instant [t] : le rébus, ses cases, puis les tuiles (celles qui volent en dernier). */
+fun DrawScope.drawBoard(
     g: BoardGeometry,
-    level: Level,
+    game: GameState,
+    scene: BoardScene,
+    t: Long,
+    marks: BoardMarks,
+    text: BoardText,
 ) {
-    // Quai : une dalle claire et une place par minibus.
-    drawRect(GareColors.Quay, Offset.Zero, Size(g.width, g.quayHeight))
-    drawLine(GareColors.QuayLine, Offset(0f, g.quayHeight), Offset(g.width, g.quayHeight), g.quayCell * 0.08f)
-    val bayWidth = g.quayCell * 1.14f
-    for (slot in 0 until level.slots) {
-        drawRoundRect(
-            GareColors.White.copy(alpha = 0.55f),
-            Offset(g.slotX(slot) - bayWidth / 2, g.quayCell * 0.04f),
-            Size(bayWidth, g.quayHeight - g.quayCell * 0.16f),
-            CornerRadius(g.quayCell * 0.2f),
-        )
+    drawRebus(g, marks, text)
+    drawSlots(g, game, scene, t, marks)
+    drawTiles(g, game, scene, t, text)
+    // Les pastilles passent par-dessus les tuiles posées.
+    g.slots.forEachIndexed { s, r ->
+        val part = game.slots[s].part
+        if (part in game.wrong) badge(r, g.density, RebusColors.Danger, cross = true)
+        if (part in game.locked) badge(r, g.density, RebusColors.Reveal, cross = false)
     }
-    // Couloir de la file.
-    drawRoundRect(
-        GareColors.Paper.copy(alpha = 0.7f),
-        Offset(g.width * 0.02f, g.quayHeight + g.token * 0.1f),
-        Size(g.width * 0.96f, g.queueHeight - g.token * 0.16f),
-        CornerRadius(g.token * 0.5f),
-    )
-    // Cour.
-    val pad = g.cell * 0.1f
-    drawRoundRect(
-        GareColors.SandLine,
-        Offset(g.yardLeft - pad, g.yardTop - pad),
-        Size(g.yardWidth + 2 * pad, g.yardHeight + 2 * pad),
-        CornerRadius(g.cell * 0.3f),
-    )
-    drawRoundRect(
-        GareColors.SandDeep,
-        Offset(g.yardLeft - pad / 2, g.yardTop - pad / 2),
-        Size(g.yardWidth + pad, g.yardHeight + pad),
-        CornerRadius(g.cell * 0.26f),
-    )
-    for (x in 1 until level.width) {
-        for (y in 1 until level.height) {
-            drawCircle(GareColors.SandLine, g.cell * 0.035f, Offset(g.yardLeft + x * g.cell, g.yardTop + y * g.cell))
-        }
-    }
-    level.blocks.forEach { drawStall(Offset(g.yardLeft + (it.x + 0.5f) * g.cell, g.yardTop + (it.y + 0.5f) * g.cell), g.cell) }
 }
 
-/** Les places libres du quai : en pointillé, rouges quand il n'en reste qu'une (jauge de danger). */
-fun DrawScope.drawFreeBays(
+/** Les dessins, lettres et nombres sur leurs cartes, et les petits mots écrits entre eux. */
+private fun DrawScope.drawRebus(
     g: BoardGeometry,
-    free: List<Int>,
+    marks: BoardMarks,
+    text: BoardText,
 ) {
-    val bayWidth = g.quayCell * 1.14f
-    val color = if (free.size <= 1) GareColors.Danger else GareColors.QuayLine
-    val dash = PathEffect.dashPathEffect(floatArrayOf(g.quayCell * 0.22f, g.quayCell * 0.16f))
-    free.forEach { slot ->
-        drawRoundRect(
-            color,
-            Offset(g.slotX(slot) - bayWidth / 2, g.quayCell * 0.04f),
-            Size(bayWidth, g.quayHeight - g.quayCell * 0.16f),
-            CornerRadius(g.quayCell * 0.2f),
-            style = Stroke(g.quayCell * 0.06f, pathEffect = dash),
-        )
-    }
-}
-
-/** Étal de marché : un auvent rayé rouge et blanc vu de dessus. */
-private fun DrawScope.drawStall(
-    center: Offset,
-    cell: Float,
-) {
-    val s = cell * 0.78f
-    val topLeft = Offset(center.x - s / 2, center.y - s / 2)
-    drawRoundRect(GareColors.Shadow, topLeft + Offset(cell * 0.03f, cell * 0.06f), Size(s, s), CornerRadius(cell * 0.12f))
-    drawRoundRect(GareColors.Paper, topLeft, Size(s, s), CornerRadius(cell * 0.12f))
-    val stripe = s / STALL_STRIPES
-    for (i in 0 until STALL_STRIPES step 2) {
-        drawRect(GareColors.Danger, Offset(topLeft.x + i * stripe, topLeft.y + s * 0.08f), Size(stripe, s * 0.84f))
-    }
-    drawRoundRect(GareColors.Ink, topLeft, Size(s, s), CornerRadius(cell * 0.12f), style = Stroke(cell * 0.05f))
-}
-
-/**
- * Un minibus vu de dessus, posé selon [p] : carrosserie de la couleur de sa destination, pare-brise
- * et chevron à l'avant, pastille du pictogramme, puis ses sièges ([boarded] sont occupés).
- * [glow] (0..1) l'entoure d'un halo doré (indice), [flash] (0..1) d'un halo rouge (il barre la route).
- */
-fun DrawScope.drawBus(
-    bus: Bus,
-    p: Placement,
-    boarded: Int,
-    glow: Float = 0f,
-    flash: Float = 0f,
-) {
-    if (p.alpha <= 0f) return
-    val c = p.cell
-    val w = c * 0.8f
-    val l = bus.len * c - c * 0.12f
-    val colors = bus.dest.colors
-    val corner = CornerRadius(c * 0.22f)
-    translate(p.x, p.y) {
-        rotate(p.angle, Offset.Zero) {
-            val topLeft = Offset(-w / 2, -l / 2)
-            if (glow > 0f) halo(topLeft, w, l, c, GareColors.Sun, glow)
-            if (flash > 0f) halo(topLeft, w, l, c, GareColors.Danger, flash)
-            drawRoundRect(
-                GareColors.Shadow.copy(alpha = GareColors.Shadow.alpha * p.alpha),
-                topLeft + Offset(0f, c * 0.07f),
-                Size(w, l),
-                corner,
-            )
-            drawRoundRect(colors.dark.copy(alpha = p.alpha), topLeft, Size(w, l), corner)
-            val rim = c * 0.055f
-            drawRoundRect(
-                colors.main.copy(alpha = p.alpha),
-                topLeft + Offset(rim, rim),
-                Size(w - 2 * rim, l - 2 * rim),
-                CornerRadius(c * 0.17f),
-            )
-            // Reflet sur le flanc gauche : donne le volume « bonbon ».
-            drawRoundRect(
-                GareColors.White.copy(alpha = 0.22f * p.alpha),
-                topLeft + Offset(rim * 1.6f, c * 0.3f),
-                Size(c * 0.07f, l - c * 0.6f),
-                CornerRadius(c * 0.04f),
-            )
-            drawCab(c, w, l, p.alpha)
-            drawSeats(bus, c, boarded, colors, p.alpha)
-        }
-        // Pastille du pictogramme, près du nez, toujours à l'endroit.
-        val nose = bus.len * c / 2 - c * 0.56f
-        val rad = p.angle * PI.toFloat() / HALF_TURN
-        val badge = Offset(sin(rad) * nose, -cos(rad) * nose)
-        drawCircle(GareColors.White.copy(alpha = p.alpha), c * 0.23f, badge)
-        drawPictogram(bus.dest, badge, c * 0.27f, colors.dark.copy(alpha = p.alpha))
-    }
-}
-
-/** Pare-brise, chevron du sens de marche, lunette arrière et phares, dans le repère du minibus. */
-private fun DrawScope.drawCab(
-    c: Float,
-    w: Float,
-    l: Float,
-    alpha: Float,
-) {
-    // Pare-brise et chevron (sens de marche), lunette arrière.
-    drawRoundRect(
-        GareColors.Glass.copy(alpha = alpha),
-        Offset(-w / 2 + c * 0.13f, -l / 2 + c * 0.09f),
-        Size(w - c * 0.26f, c * 0.2f),
-        CornerRadius(c * 0.07f),
-    )
-    val chevron =
-        Path().apply {
-            moveTo(-c * 0.13f, -l / 2 + c * 0.24f)
-            lineTo(0f, -l / 2 + c * 0.13f)
-            lineTo(c * 0.13f, -l / 2 + c * 0.24f)
-        }
-    drawPath(
-        chevron,
-        GareColors.White.copy(alpha = alpha),
-        style = Stroke(c * 0.06f, cap = StrokeCap.Round, join = StrokeJoin.Round),
-    )
-    drawRoundRect(
-        GareColors.Glass.copy(alpha = 0.8f * alpha),
-        Offset(-w / 2 + c * 0.18f, l / 2 - c * 0.17f),
-        Size(w - c * 0.36f, c * 0.08f),
-        CornerRadius(c * 0.04f),
-    )
-    // Phares.
-    drawCircle(GareColors.Sun.copy(alpha = alpha), c * 0.055f, Offset(-w / 2 + c * 0.12f, -l / 2 + c * 0.05f))
-    drawCircle(GareColors.Sun.copy(alpha = alpha), c * 0.055f, Offset(w / 2 - c * 0.12f, -l / 2 + c * 0.05f))
-}
-
-/** Les sièges, de l'arrière vers l'avant : pleins pour les voyageurs montés, creux sinon. */
-private fun DrawScope.drawSeats(
-    bus: Bus,
-    c: Float,
-    boarded: Int,
-    colors: DestColors,
-    alpha: Float,
-) {
-    // Sièges, de l'arrière vers l'avant.
-    for (seat in 0 until bus.seats) {
-        val s = BoardGeometry.seatLocal(bus.len, seat, c)
-        val at = Offset(s.x, s.y)
-        if (seat < boarded) {
-            drawCircle(colors.dark.copy(alpha = alpha), c * 0.17f, at)
-            drawCircle(GareColors.Paper.copy(alpha = alpha), c * 0.125f, at)
-        } else {
-            drawCircle(colors.dark.copy(alpha = 0.45f * alpha), c * 0.15f, at)
+    g.glyphs.forEach { cell ->
+        val glow = if (cell.part == marks.hintPart) marks.beat else 0f
+        card(cell.rect, g.density, glow)
+        when (val glyph = cell.glyph) {
+            is Glyph.Drawing -> drawSketch(glyph.picto.art, Offset(cell.rect.x, cell.rect.y), cell.rect.w)
+            is Glyph.Letter -> write(glyph.char.toString(), cell.rect, g.glyphSize * GLYPH_FONT, text)
+            is Glyph.Numeral -> write(glyph.value.toString(), cell.rect, g.glyphSize * GLYPH_FONT, text)
         }
     }
+    g.texts.forEach { cell ->
+        val plus = cell.part < 0
+        val size = if (plus) g.glyphSize * PLUS_FONT else g.slotFont
+        write(cell.text, cell.rect, size, text, if (plus) RebusColors.InkSoft else RebusColors.Ink)
+    }
 }
 
-private fun DrawScope.halo(
-    topLeft: Offset,
-    w: Float,
-    l: Float,
-    c: Float,
+/** Les cases (elles tremblent quand leur morceau est faux), et les places vides du plateau. */
+private fun DrawScope.drawSlots(
+    g: BoardGeometry,
+    game: GameState,
+    scene: BoardScene,
+    t: Long,
+    marks: BoardMarks,
+) {
+    g.slots.forEachIndexed { s, r ->
+        val part = game.slots[s].part
+        slot(r.shaken(scene.shake(part, t)), g.density, if (part == marks.hintPart) marks.beat else 0f)
+    }
+    // Places vides du plateau : on voit d'où vient chaque tuile posée.
+    game.tiles.forEach { tile -> if (!game.isFree(tile.id)) ghost(g.tiles[tile.id], g.density) }
+}
+
+/** Les tuiles, posées ou au plateau ; celles qui volent passent par-dessus les autres. */
+private fun DrawScope.drawTiles(
+    g: BoardGeometry,
+    game: GameState,
+    scene: BoardScene,
+    t: Long,
+    text: BoardText,
+) {
+    val (still, flying) = game.tiles.partition { scene.tile(it.id, t).progress >= 1f }
+    (still + flying).forEach { tile ->
+        val pose = scene.tile(tile.id, t)
+        var r = g.tileRect(tile.id, pose)
+        val slot = pose.to
+        var sparkle = false
+        if (slot >= 0) {
+            val part = game.slots[slot].part
+            r = r.shaken(scene.shake(part, t))
+            val wave = scene.wave(slot, t)
+            if (wave in 0f..1f) r = r.grown(sin(wave * PI.toFloat()) * WAVE_GROW)
+            sparkle = scene.revealed(part, t) in 0f..SPARKLE_END
+        }
+        val font = if (slot >= 0 && pose.progress >= 1f) g.slotFont else g.tileFont
+        tile(r, tile.text, font, g.density, text, sparkle)
+    }
+}
+
+/** Décale [this] d'un tremblement à l'avancée [shake] (0..1), ou le laisse en place (négatif). */
+private fun Rect.shaken(shake: Float): Rect =
+    if (shake < 0f) this else copy(x = x + sin(shake * SHAKE_TURNS * PI.toFloat()) * (1f - shake) * h * SHAKE_AMOUNT)
+
+/** Carte de papier sous un dessin, auréolée d'or quand l'indice en parle. */
+private fun DrawScope.card(
+    r: Rect,
+    unit: Float,
+    glow: Float,
+) {
+    val radius = CornerRadius(r.w * CARD_RADIUS)
+    if (glow > 0f) {
+        drawRoundRect(RebusColors.Gold.copy(alpha = GLOW_ALPHA * glow), r.offset(-HALO * unit), r.size(2 * HALO * unit), radius)
+    }
+    drawRoundRect(RebusColors.Paper, r.offset(), r.size(), radius)
+    drawRoundRect(RebusColors.CreamLine, r.offset(), r.size(), radius, style = Stroke(BORDER * unit))
+}
+
+/** Une case vide : papier clair bordé de pointillés, auréolée d'or quand l'indice en parle. */
+private fun DrawScope.slot(
+    r: Rect,
+    unit: Float,
+    glow: Float,
+) {
+    val radius = CornerRadius(r.h * TILE_RADIUS)
+    if (glow > 0f) {
+        drawRoundRect(RebusColors.Gold.copy(alpha = GLOW_ALPHA * glow), r.offset(-HALO * unit), r.size(2 * HALO * unit), radius)
+    }
+    drawRoundRect(RebusColors.Slot, r.offset(), r.size(), radius)
+    val dash = PathEffect.dashPathEffect(floatArrayOf(DASH * unit, DASH * unit))
+    drawRoundRect(RebusColors.SlotLine, r.offset(), r.size(), radius, style = Stroke(BORDER * unit, pathEffect = dash))
+}
+
+/** Pastille au coin d'une case : une croix (faux) ou un point (révélé). Le signe double la couleur. */
+private fun DrawScope.badge(
+    r: Rect,
+    unit: Float,
     color: Color,
-    strength: Float,
+    cross: Boolean,
 ) {
-    val grow = c * 0.1f
-    drawRoundRect(
-        color.copy(alpha = 0.85f * strength),
-        topLeft - Offset(grow, grow),
-        Size(w + 2 * grow, l + 2 * grow),
-        CornerRadius(c * 0.3f),
-    )
-}
-
-/** Un voyageur : un jeton de la couleur de sa destination, marqué de son pictogramme (ou d'un « ? »). */
-fun DrawScope.drawTraveler(
-    dest: Dest?,
-    center: Offset,
-    diameter: Float,
-    alpha: Float = 1f,
-) {
-    val r = diameter * 0.44f
-    drawCircle(GareColors.Shadow.copy(alpha = GareColors.Shadow.alpha * alpha), r, center + Offset(0f, diameter * 0.06f))
-    if (dest == null) {
-        drawCircle(GareColors.InkSoft.copy(alpha = alpha), r, center)
-        drawCircle(GareColors.Mystery.copy(alpha = alpha), r * 0.86f, center)
-        drawQuestionMark(center, diameter * 0.44f, GareColors.White.copy(alpha = alpha))
+    val c = Offset(r.x + r.w - BADGE_INSET * unit, r.y + BADGE_INSET * unit)
+    val size = BADGE * unit
+    drawCircle(RebusColors.White, size + BORDER * unit, c)
+    drawCircle(color, size, c)
+    val a = size * MARK
+    if (cross) {
+        drawLine(RebusColors.White, c + Offset(-a, -a), c + Offset(a, a), BORDER * unit, StrokeCap.Round)
+        drawLine(RebusColors.White, c + Offset(-a, a), c + Offset(a, -a), BORDER * unit, StrokeCap.Round)
     } else {
-        val colors = dest.colors
-        drawCircle(colors.dark.copy(alpha = alpha), r, center)
-        drawCircle(colors.main.copy(alpha = alpha), r * 0.86f, center)
-        drawPictogram(dest, center, diameter * 0.46f, dest.glyph.copy(alpha = alpha))
+        drawCircle(RebusColors.White, a * STAR_DOT, c)
     }
 }
 
-private const val STALL_STRIPES = 5
-private const val HALF_TURN = 180f
+/** Place laissée par une tuile posée. */
+private fun DrawScope.ghost(
+    r: Rect,
+    unit: Float,
+) {
+    drawRoundRect(RebusColors.CreamDeep, r.offset(), r.size(), CornerRadius(r.h * TILE_RADIUS))
+    drawRoundRect(RebusColors.CreamLine, r.offset(), r.size(), CornerRadius(r.h * TILE_RADIUS), style = Stroke(BORDER * unit / 2))
+}
+
+/** Une tuile : papier épais avec sa tranche, et son texte. */
+@Suppress("LongParameterList")
+private fun DrawScope.tile(
+    r: Rect,
+    label: String,
+    font: Float,
+    unit: Float,
+    text: BoardText,
+    sparkle: Boolean,
+) {
+    val radius = CornerRadius(r.h * TILE_RADIUS)
+    val lip = LIP * unit
+    drawRoundRect(RebusColors.Shadow, Offset(r.x, r.y + lip * 2), r.size(), radius)
+    drawRoundRect(RebusColors.TileLip, Offset(r.x, r.y + lip), r.size(), radius)
+    drawRoundRect(RebusColors.Paper, r.offset(), r.size(), radius)
+    drawRoundRect(if (sparkle) RebusColors.Reveal else RebusColors.CreamLine, r.offset(), r.size(), radius, style = Stroke(BORDER * unit))
+    write(label, r, font, text)
+}
+
+/** Écrit [label] centré dans [r], en rapetissant le texte s'il déborde. */
+private fun DrawScope.write(
+    label: String,
+    r: Rect,
+    sizePx: Float,
+    text: BoardText,
+    color: Color = RebusColors.Ink,
+) {
+    var size = sizePx
+    var layout = text.measurer.measure(label, text.style.copy(color = color, fontSize = with(text.density) { size.toSp() }))
+    val room = r.w * TEXT_ROOM
+    if (layout.size.width > room) {
+        size *= room / layout.size.width
+        layout = text.measurer.measure(label, text.style.copy(color = color, fontSize = with(text.density) { size.toSp() }))
+    }
+    drawText(layout, topLeft = Offset(r.cx - layout.size.width / 2f, r.cy - layout.size.height / 2f))
+}
+
+private fun Rect.offset(by: Float = 0f) = Offset(x + by, y + by)
+
+private fun Rect.size(grow: Float = 0f) = Size(w + grow, h + grow)
+
+private fun Rect.grown(k: Float): Rect = Rect(x - w * k / 2, y - h * k / 2, w * (1 + k), h * (1 + k))
+
+private const val GLYPH_FONT = 0.5f
+private const val PLUS_FONT = 0.4f
+private const val CARD_RADIUS = 0.16f
+private const val TILE_RADIUS = 0.24f
+private const val HALO = 5f
+private const val GLOW_ALPHA = 0.55f
+private const val BORDER = 2f
+private const val DASH = 5f
+private const val LIP = 2.5f
+private const val BADGE = 8f
+private const val BADGE_INSET = 2f
+private const val MARK = 0.45f
+private const val STAR_DOT = 0.7f
+private const val SHAKE_TURNS = 6f
+private const val SHAKE_AMOUNT = 0.18f
+private const val WAVE_GROW = 0.14f
+private const val TEXT_ROOM = 0.88f
+private const val SPARKLE_END = 0.999f

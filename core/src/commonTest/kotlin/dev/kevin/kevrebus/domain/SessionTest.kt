@@ -76,7 +76,7 @@ class SessionTest {
         val explain = assertIs<Hint.Explain>(first)
         assertEquals(0, explain.part)
         assertNull(none)
-        assertTrue("un chat" in explain.text)
+        assertEquals("Un chat : lis à voix haute et garde le son, pas l'orthographe.", explain.text)
         val (second, moved) = s.hint()!!
         assertEquals(Hint.Reveal(0), second)
         assertIs<MoveResult.Moved>(moved)
@@ -108,9 +108,9 @@ class SessionTest {
     fun `les indices parlent de lettres de nombres et de devinettes`() {
         val ciel = ProverbsRiddles.ALL.first()
         val text = HintText.explain(ciel, ciel.hiddenParts.first())
-        assertTrue("une scie" in text && "« elle »" in text && "autrement" in text)
+        assertEquals("Une scie puis la lettre L (« elle ») : dis-le vite, tu entends le mot caché, écrit autrement.", text)
         val fumee = ProverbsRiddles.ALL[1]
-        assertTrue("le nombre 100" in HintText.explain(fumee, fumee.hiddenParts[1]))
-        assertTrue("son nom" in HintText.explain(fumee, fumee.hiddenParts[0]))
+        assertTrue(HintText.explain(fumee, fumee.hiddenParts[1]).startsWith("Le nombre 100 (« cent »)"))
+        assertTrue("ce que montre" in HintText.explain(fumee, fumee.hiddenParts[0]))
     }
 }
