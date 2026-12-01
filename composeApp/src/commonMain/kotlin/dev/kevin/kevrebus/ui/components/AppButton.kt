@@ -26,11 +26,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.GareTheme
+import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 
-/** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */
+/** Les trois rangs de bouton : l'action (bleu canard, une seule par écran), le secondaire, le discret. */
 enum class ButtonStyle { PRIMARY, SECONDARY, GHOST }
 
 /**
@@ -52,14 +52,14 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
     val lip =
         when (style) {
-            ButtonStyle.PRIMARY -> GareColors.ActionDeep
-            ButtonStyle.SECONDARY -> GareColors.SandLine
+            ButtonStyle.PRIMARY -> RebusColors.ActionDeep
+            ButtonStyle.SECONDARY -> RebusColors.CreamLine
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
         when (style) {
-            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(GareColors.ActionLight, GareColors.Action))
-            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(GareColors.Paper, GareColors.Paper))
+            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(RebusColors.ActionLight, RebusColors.Action))
+            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(RebusColors.Paper, RebusColors.Paper))
             ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
         }
     val height = if (small) Dimens.buttonHeightSmall else Dimens.buttonHeight
@@ -78,17 +78,17 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, GareColors.SandLine, CircleShape) else Modifier)
+                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, RebusColors.CreamLine, CircleShape) else Modifier)
                 .defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         if (style == ButtonStyle.PRIMARY) {
-            OutlinedText(text, GareTheme.type.button, GareColors.ActionDeep, maxLines = 1)
+            OutlinedText(text, RebusTheme.type.button, RebusColors.ActionDeep, maxLines = 1)
         } else {
             Text(
                 text,
-                style = GareTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) GareColors.InkSoft else GareColors.Ink),
+                style = RebusTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) RebusColors.InkSoft else RebusColors.Ink),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )

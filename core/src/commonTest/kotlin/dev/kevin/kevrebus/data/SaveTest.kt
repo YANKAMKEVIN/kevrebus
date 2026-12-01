@@ -23,7 +23,7 @@ class SaveTest {
         Progress(
             level = 4,
             stars = listOf(3, 2, 1),
-            run = SavedRun(listOf(2, 0), undos = 1, hints = 2),
+            run = SavedRun(listOf(2, -1, 1003, -1000), errors = 1, hints = 2, explained = listOf(3)),
             daily = DailyProgress(runDay = 20_800, run = SavedRun(listOf(5)), lastWin = 20_799, streak = 4, bestStreak = 9),
             settings = GameSettings(music = 0.0, sfx = 0.5, haptics = false),
             writes = 12,
@@ -51,13 +51,14 @@ class SaveTest {
         val p =
             ProgressFormat.sanitize(
                 parse(
-                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5],"undos":-4},"daily":7,""" +
+                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99999,2.5],"errors":-4,""" +
+                        """"explained":[1,1,"a",900]},"daily":7,""" +
                         """"settings":{"music":3,"sfx":"fort","haptics":"oui"},"writes":-1}""",
                 ),
             )
         assertEquals(1, p.level)
         assertEquals(emptyList(), p.stars)
-        assertEquals(SavedRun(listOf(1), 0, 0), p.run)
+        assertEquals(SavedRun(listOf(1), 0, 0, listOf(1)), p.run)
         assertEquals(DailyProgress(), p.daily)
         assertEquals(GameSettings(music = 1.0), p.settings)
         assertEquals(0, p.writes)
@@ -76,8 +77,10 @@ class SaveTest {
     @Test
     fun `une partie en cours vide ou trop longue est ignoree`() {
         assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[]}}""")).run)
-        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(80) { 1 }.joinToString(",")}]}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(500) { 1 }.joinToString(",")}]}}""")).run)
         assertNull(ProgressFormat.sanitize(parse("""{"run":[1,2]}""")).run)
+        // Sans coup mais avec un indice déjà demandé, la partie est gardée (l'indice compte).
+        assertEquals(SavedRun(hints = 1), ProgressFormat.sanitize(parse("""{"run":{"moves":[],"hints":1}}""")).run)
     }
 
     @Test

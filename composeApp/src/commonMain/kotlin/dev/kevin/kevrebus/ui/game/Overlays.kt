@@ -15,20 +15,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevrebus.domain.model.LossReason
 import dev.kevin.kevrebus.game.GameEvent
 import dev.kevin.kevrebus.game.Overlay
 import dev.kevin.kevrebus.resources.Res
-import dev.kevin.kevrebus.resources.lost_quay_text
-import dev.kevin.kevrebus.resources.lost_quay_title
-import dev.kevin.kevrebus.resources.lost_restart
-import dev.kevin.kevrebus.resources.lost_stuck_text
-import dev.kevin.kevrebus.resources.lost_stuck_title
+import dev.kevin.kevrebus.resources.lost_retry
+import dev.kevin.kevrebus.resources.lost_text
+import dev.kevin.kevrebus.resources.lost_title
 import dev.kevin.kevrebus.resources.lost_undo
 import dev.kevin.kevrebus.resources.pause_home
 import dev.kevin.kevrebus.resources.pause_restart
@@ -41,9 +39,10 @@ import dev.kevin.kevrebus.ui.components.Mascot
 import dev.kevin.kevrebus.ui.components.Mood
 import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.GareTheme
+import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
@@ -51,12 +50,13 @@ import org.jetbrains.compose.resources.stringResource
 fun Scrim(
     modifier: Modifier = Modifier,
     onDismiss: (() -> Unit)? = null,
+    color: Color = RebusColors.Scrim,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(color)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +75,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = RebusTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = RebusTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -108,8 +108,8 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Réponse fausse : court, expliqué, sans punition. Le voile reste léger pour qu'on voie les morceaux
+ * barrés d'une croix ; « Réessayer » vide seulement ces morceaux, on garde le reste.
  */
 @Composable
 fun LostOverlay(
@@ -117,47 +117,48 @@ fun LostOverlay(
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
-    Scrim(Modifier.testTag("echec")) {
+    Scrim(Modifier.testTag("echec"), color = RebusColors.Scrim.copy(alpha = LIGHT_SCRIM)) {
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
                 .padding(Spacing.l)
-                .padding(bottom = Spacing.xxl)
                 .widthIn(max = Dimens.contentMaxWidth),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(Res.string.lost_title),
+                    style = RebusTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    pluralStringResource(Res.plurals.lost_text, overlay.parts.size, overlay.parts.size),
+                    style = RebusTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    AppButton(
+                        stringResource(Res.string.lost_retry),
+                        { onEvent(GameEvent.RetryClicked) },
+                        Modifier.fillMaxWidth().testTag("rejouer"),
+                        ButtonStyle.PRIMARY,
+                    )
                     if (canUndo) {
                         AppButton(
                             stringResource(Res.string.lost_undo),
                             { onEvent(GameEvent.UndoClicked) },
                             Modifier.fillMaxWidth().testTag("annuler-dernier"),
-                            ButtonStyle.PRIMARY,
+                            ButtonStyle.SECONDARY,
+                            small = true,
                         )
                     }
-                    AppButton(
-                        stringResource(Res.string.lost_restart),
-                        { onEvent(GameEvent.RestartClicked) },
-                        Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canUndo) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
-                    )
                 }
             }
         }
     }
 }
+
+private const val LIGHT_SCRIM = 0.3f

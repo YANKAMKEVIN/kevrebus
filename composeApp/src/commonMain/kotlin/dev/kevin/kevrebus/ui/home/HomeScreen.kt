@@ -50,18 +50,18 @@ import dev.kevin.kevrebus.resources.stars
 import dev.kevin.kevrebus.resources.streak
 import dev.kevin.kevrebus.ui.components.AppButton
 import dev.kevin.kevrebus.ui.components.ButtonStyle
-import dev.kevin.kevrebus.ui.components.GareIcons
 import dev.kevin.kevrebus.ui.components.Mascot
 import dev.kevin.kevrebus.ui.components.Mood
 import dev.kevin.kevrebus.ui.components.OutlinedText
 import dev.kevin.kevrebus.ui.components.ProgressPill
+import dev.kevin.kevrebus.ui.components.RebusIcons
 import dev.kevin.kevrebus.ui.components.RoundIconButton
 import dev.kevin.kevrebus.ui.components.ScreenBackground
 import dev.kevin.kevrebus.ui.components.pulse
-import dev.kevin.kevrebus.ui.text.stageName
+import dev.kevin.kevrebus.ui.text.worldName
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.GareTheme
+import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -75,7 +75,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 
 /**
  * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain niveau. Autour : le titre,
- * Zémi, la gare en cours et le prochain coffre ; le départ du jour vient en second.
+ * Baba Hou, le monde en cours et le prochain coffre ; le proverbe du jour vient en second.
  */
 @Composable
 fun HomeScreenContent(
@@ -95,10 +95,10 @@ fun HomeScreenContent(
                 ) {
                     OutlinedText(
                         stringResource(Res.string.app_title),
-                        GareTheme.type.display,
-                        GareColors.Ink,
+                        RebusTheme.type.display,
+                        RebusColors.Ink,
                         Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                        fill = Brush.verticalGradient(listOf(RebusColors.White, RebusColors.Gold)),
                         outlineWidth = Dimens.logoOutline,
                     )
                     Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
@@ -129,7 +129,7 @@ fun HomeScreenContent(
     }
 }
 
-/** Étoiles à gauche ; carnet de route et réglages à droite. */
+/** Étoiles à gauche ; carnet des proverbes et réglages à droite. */
 @Composable
 private fun TopRow(
     state: HomeUiState,
@@ -144,24 +144,24 @@ private fun TopRow(
         Row(
             Modifier
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(RebusColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xs)
                 .clearAndSetSemantics { contentDescription = starsLabel },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            Icon(GareIcons.Star, contentDescription = null, tint = GareColors.SunDeep, modifier = Modifier.size(Dimens.star))
-            Text("${state.stars}", style = GareTheme.type.number)
+            Icon(RebusIcons.Star, contentDescription = null, tint = RebusColors.GoldDeep, modifier = Modifier.size(Dimens.star))
+            Text("${state.stars}", style = RebusTheme.type.number)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
             RoundIconButton(
-                GareIcons.Album,
+                RebusIcons.Album,
                 stringResource(Res.string.album_title),
                 { onEvent(HomeEvent.AlbumClicked) },
                 Modifier.testTag("carnet"),
             )
             RoundIconButton(
-                GareIcons.Settings,
+                RebusIcons.Settings,
                 stringResource(Res.string.settings_title),
                 { onEvent(HomeEvent.SettingsClicked) },
                 Modifier.testTag("reglages"),
@@ -170,7 +170,7 @@ private fun TopRow(
     }
 }
 
-/** Où en est la route : la gare en cours et le chemin jusqu'au prochain coffre. */
+/** Où en est le chemin : le monde en cours et ce qu'il reste jusqu'au prochain coffre. */
 @Composable
 private fun Journey(state: HomeUiState) {
     Column(
@@ -180,18 +180,18 @@ private fun Journey(state: HomeUiState) {
     ) {
         val beyond = state.level > Campaign.LEVELS
         Text(
-            stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
-            style = GareTheme.type.heading,
+            stringResource(if (beyond) Res.string.game_beyond else worldName(state.world)),
+            style = RebusTheme.type.heading,
             textAlign = TextAlign.Center,
         )
         if (!beyond) {
-            ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
-            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = GareTheme.type.label)
+            ProgressPill((Campaign.CHEST - state.toChest) / Campaign.CHEST.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
+            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = RebusTheme.type.label)
         }
     }
 }
 
-/** Le départ du jour : un casse-tête par jour, qui fait grandir une série. Fermé tant que les règles s'apprennent. */
+/** Le proverbe du jour : un par jour, qui fait grandir une série. Fermé tant que les règles s'apprennent. */
 @Composable
 private fun Daily(
     state: HomeUiState,
@@ -199,8 +199,8 @@ private fun Daily(
 ) {
     if (!state.dailyOpen) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkSoft, modifier = Modifier.size(Dimens.star))
-            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = GareTheme.type.label)
+            Icon(RebusIcons.Lock, contentDescription = null, tint = RebusColors.InkSoft, modifier = Modifier.size(Dimens.star))
+            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = RebusTheme.type.label)
         }
         return
     }
@@ -212,13 +212,13 @@ private fun Daily(
         small = true,
     )
     if (state.streak > 0) {
-        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = GareTheme.type.label)
+        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = RebusTheme.type.label)
     } else {
-        Text(stringResource(Res.string.home_daily_pitch), style = GareTheme.type.label)
+        Text(stringResource(Res.string.home_daily_pitch), style = RebusTheme.type.label)
     }
 }
 
-private const val BUTTON_AT = 0.7f
+private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.24f
 private const val PILL_WIDTH = 0.7f
 private const val PLAY_GROW = 0.05f

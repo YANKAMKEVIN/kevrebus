@@ -18,7 +18,9 @@ class ObserveProgressUseCase(
 class SaveRunUseCase(
     private val repository: ProgressRepository,
 ) {
-    operator fun invoke(run: SavedRun?): Boolean = repository.update { it.copy(run = run?.takeIf { r -> r.moves.isNotEmpty() }) }
+    operator fun invoke(
+        run: SavedRun?,
+    ): Boolean = repository.update { it.copy(run = run?.takeIf { r -> r.moves.isNotEmpty() || r.hints > 0 }) }
 }
 
 /** Garde la partie en cours du départ du jour. */
@@ -30,7 +32,7 @@ class SaveDailyRunUseCase(
         run: SavedRun?,
     ): Boolean =
         repository.update {
-            it.copy(daily = it.daily.copy(runDay = day, run = run?.takeIf { r -> r.moves.isNotEmpty() }))
+            it.copy(daily = it.daily.copy(runDay = day, run = run?.takeIf { r -> r.moves.isNotEmpty() || r.hints > 0 }))
         }
 }
 

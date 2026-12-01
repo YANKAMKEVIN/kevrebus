@@ -1,213 +1,87 @@
 package dev.kevin.kevrebus.domain.campaign
 
-import dev.kevin.kevrebus.domain.generator.GenParams
-import dev.kevin.kevrebus.domain.generator.LevelGenerator
-import dev.kevin.kevrebus.domain.model.Bus
-import dev.kevin.kevrebus.domain.model.Dest
-import dev.kevin.kevrebus.domain.model.Dir
-import dev.kevin.kevrebus.domain.model.Level
+import dev.kevin.kevrebus.domain.content.Content
+import dev.kevin.kevrebus.domain.model.Puzzle
+import dev.kevin.kevrebus.domain.model.Rebus
+import dev.kevin.kevrebus.domain.model.TileMode
+import dev.kevin.kevrebus.domain.model.slots
+import dev.kevin.kevrebus.domain.rules.Dealer
 
-/** Une nouveauté de la route, annoncée à l'avance puis débloquée à son niveau. */
+/** Une nouveauté du chemin, annoncée à l'avance puis débloquée à son niveau. */
 enum class Feature(
     val level: Int,
 ) {
-    LONG_BUS(11),
-    STALLS(21),
-    MYSTERY(31),
+    LETTERS(21),
+    PROVERBS(41),
+    RIDDLES(81),
 }
 
 /** Ce que le premier passage d'un niveau apprend au joueur (une règle à la fois, par l'action). */
-enum class Lesson { TAP, BLOCKED, QUEUE, UNDO }
+enum class Lesson { TAP, SOUNDS, FIX, HINT }
 
 /**
- * La route : 60 niveaux en 6 gares de 10. Les quatre premiers sont faits main (ils apprennent les
- * règles), les autres sortent du générateur avec une graine choisie pour suivre la courbe de difficulté.
- * Après le niveau 60, la route continue sans fin avec des niveaux générés : pas de mur.
+ * Le chemin : 120 rébus en 6 mondes de 20, un coffre tous les 10 niveaux. Les rébus sont écrits à la
+ * main et vérifiés par les tests ; seules les tuiles leurres sont tirées au hasard (graine fixe par
+ * niveau). Après le niveau 120, le chemin continue sans fin : les rébus reviennent avec une autre
+ * donne et davantage de leurres.
  */
 object Campaign {
-    const val LEVELS = 60
-    const val STAGE = 10
-    const val STAGES = LEVELS / STAGE
+    const val LEVELS = 120
+    const val WORLD = 20
+    const val WORLDS = LEVELS / WORLD
+    const val CHEST = 10
 
-    fun level(number: Int): Level {
+    fun rebus(number: Int): Rebus {
         require(number >= 1) { "Les niveaux commencent à 1" }
-        HANDMADE.getOrNull(number - 1)?.let { return it }
-        return LevelGenerator.generate(params(number), seed(number))
+        return Content.ALL[(number - 1) % LEVELS]
+    }
+
+    fun puzzle(number: Int): Puzzle {
+        val rebus = rebus(number)
+        val total = rebus.slots().size + rebus.traps.size + decoys(number)
+        return Puzzle(rebus, Dealer.deal(rebus, seed(number), total, pool(number)))
     }
 
     fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
 
-    /** Gare (0..5) du niveau ; au-delà de la route, la dernière. */
-    fun stage(number: Int): Int = ((number - 1) / STAGE).coerceIn(0, STAGES - 1)
-
-    /** Niveaux corsés : le 5e et le 10e de chaque gare. */
-    fun isHard(number: Int): Boolean = number > STAGE / 2 && number % (STAGE / 2) == 0
+    /** Monde (0..5) du niveau ; au-delà du chemin, le dernier. */
+    fun world(number: Int): Int = ((number - 1) / WORLD).coerceIn(0, WORLDS - 1)
 
     /** Nouveauté qui apparaît exactement à ce niveau. */
     fun unlockedAt(number: Int): Feature? = Feature.entries.firstOrNull { it.level == number }
 
+    /** Prochaine nouveauté après le niveau [number]. */
+    fun upcoming(number: Int): Feature? = Feature.entries.firstOrNull { it.level > number }
+
     /** Niveaux qu'il reste à gagner avant le prochain coffre, une fois [won] niveaux gagnés (1..10). */
-    fun toNextChest(won: Int): Int = STAGE - won % STAGE
+    fun toNextChest(won: Int): Int = CHEST - won % CHEST
 
     /** Coffres ouverts après [won] niveaux gagnés. */
-    fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
+    fun chests(won: Int): Int = (won / CHEST).coerceAtMost(LEVELS / CHEST)
 
-    fun seed(number: Int): Long = if (number <= LEVELS) SEEDS[number - 1] else ENDLESS_SEED + number
+    fun seed(number: Int): Long = number * SEED_STEP + if (number > LEVELS) ENDLESS_SEED else 0L
 
-    /** Paramètres du générateur : la cour grandit de gare en gare, avec un répit après chaque niveau corsé. */
-    fun params(number: Int): GenParams {
-        val stage = stage(number)
-        val step = if (number > LEVELS) STAGE - 1 else (number - 1) % STAGE
-        val hard = isHard(number) || number > LEVELS
-        val base = STAGE_PARAMS[stage]
-        val extra = (step / GROWTH) + if (hard) 1 else 0
-        return base.copy(
-            buses = base.buses + extra,
-            window = if (hard) base.slots else base.window,
-            jam = base.jam + if (hard) 2 else 0,
-            minLayers = base.minLayers + if (hard) 1 else 0,
-        )
+    /** Tuiles leurres en plus de la réponse et des pièges : peu au début, davantage ensuite. */
+    fun decoys(number: Int): Int =
+        when {
+            number == 1 -> 0
+            number <= Lesson.entries.size -> 1
+            number > LEVELS -> DECOYS.last() + 1
+            else -> DECOYS[world(number)]
+        }
+
+    /** Textes où piocher les leurres : les morceaux cachés des autres rébus du même monde. */
+    fun pool(number: Int): List<String> {
+        val rebus = rebus(number)
+        if (rebus.mode == TileMode.LETTER) return emptyList()
+        val world = world(((number - 1) % LEVELS) + 1)
+        return Content.ALL
+            .subList(world * WORLD, (world + 1) * WORLD)
+            .filter { it !== rebus }
+            .flatMap { r -> r.hiddenParts.map { r.parts[it].text } }
     }
 
-    private const val GROWTH = 4
-    private const val ENDLESS_SEED = 7_000L
-
-    private val STAGE_PARAMS =
-        listOf(
-            GenParams(5, 5, buses = 4, dests = 3, slots = 3, window = 2, jam = 2),
-            GenParams(6, 6, buses = 7, dests = 3, slots = 4, window = 3, longRatio = 0.25, jam = 3, minLayers = 2),
-            GenParams(6, 7, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.25, stalls = 2, jam = 3, minLayers = 3),
-            GenParams(7, 7, buses = 11, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, mystery = true, minLayers = 3),
-            GenParams(
-                7,
-                7,
-                buses = 13,
-                dests = 5,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-            GenParams(
-                7,
-                8,
-                buses = 15,
-                dests = 6,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-        )
-
-    private fun bus(
-        id: Int,
-        x: Int,
-        y: Int,
-        dir: Dir,
-        dest: Dest,
-    ) = Bus(id, x, y, 2, dir, dest)
-
-    /** Niveaux faits main : un geste, un blocage, la file, puis le retour en arrière. */
-    private val HANDMADE: List<Level> =
-        listOf(
-            Level(4, 4, listOf(bus(0, 1, 1, Dir.E, Dest.MARCHE)), List(4) { Dest.MARCHE }, slots = 3),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.PLAGE)),
-                List(8) { Dest.PLAGE },
-                slots = 3,
-            ),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-                List(4) { Dest.MARCHE } + List(4) { Dest.VILLAGE } + List(4) { Dest.PLAGE },
-                slots = 2,
-            ),
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.E, Dest.MARCHE),
-                    bus(1, 3, 0, Dir.S, Dest.PLAGE),
-                    bus(2, 0, 2, Dir.N, Dest.VILLAGE),
-                    bus(3, 1, 3, Dir.E, Dest.PLAGE),
-                ),
-                List(4) { Dest.PLAGE } + List(4) { Dest.MARCHE } + List(4) { Dest.PLAGE } + List(4) { Dest.VILLAGE },
-                slots = 2,
-            ),
-        )
-
-    /** Graines retenues par `outils/ChoisirGraines` (une par niveau, les quatre premières inutilisées). */
-    private val SEEDS: LongArray =
-        longArrayOf(
-            0,
-            0,
-            0,
-            0,
-            5000,
-            6000,
-            7001,
-            8002,
-            9000,
-            10008,
-            11000,
-            12004,
-            13011,
-            14002,
-            15005,
-            16003,
-            17006,
-            18000,
-            19001,
-            20004,
-            21001,
-            22001,
-            23006,
-            24001,
-            25001,
-            26000,
-            27004,
-            28000,
-            29000,
-            30004,
-            31002,
-            32001,
-            33003,
-            34000,
-            35000,
-            36002,
-            37004,
-            38004,
-            39001,
-            40000,
-            41000,
-            42001,
-            43002,
-            44006,
-            45001,
-            46001,
-            47009,
-            48004,
-            49006,
-            50008,
-            51000,
-            52000,
-            53010,
-            54005,
-            55002,
-            56009,
-            57000,
-            58014,
-            59001,
-            60003,
-        )
+    private val DECOYS = intArrayOf(1, 2, 2, 3, 3, 4)
+    private const val SEED_STEP = 7_919L
+    private const val ENDLESS_SEED = 1_000_003L
 }

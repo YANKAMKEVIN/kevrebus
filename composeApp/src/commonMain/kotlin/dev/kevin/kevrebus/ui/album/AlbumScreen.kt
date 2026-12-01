@@ -26,16 +26,22 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.kevin.kevrebus.art.Farm
+import dev.kevin.kevrebus.art.Land
+import dev.kevin.kevrebus.art.People
+import dev.kevin.kevrebus.art.Tools
 import dev.kevin.kevrebus.domain.campaign.Campaign
-import dev.kevin.kevrebus.domain.model.Dest
+import dev.kevin.kevrebus.domain.model.Rebus
 import dev.kevin.kevrebus.presentation.album.AlbumUiState
 import dev.kevin.kevrebus.presentation.album.AlbumViewModel
-import dev.kevin.kevrebus.presentation.album.StageCard
+import dev.kevin.kevrebus.presentation.album.WorldCard
 import dev.kevin.kevrebus.resources.Res
 import dev.kevin.kevrebus.resources.album_best_streak
 import dev.kevin.kevrebus.resources.album_beyond
+import dev.kevin.kevrebus.resources.album_found
 import dev.kevin.kevrebus.resources.album_locked
 import dev.kevin.kevrebus.resources.album_progress
 import dev.kevin.kevrebus.resources.album_stamp_done
@@ -43,16 +49,16 @@ import dev.kevin.kevrebus.resources.album_stamp_todo
 import dev.kevin.kevrebus.resources.album_title
 import dev.kevin.kevrebus.resources.back
 import dev.kevin.kevrebus.resources.stars
-import dev.kevin.kevrebus.ui.components.GareIcons
 import dev.kevin.kevrebus.ui.components.MenuScaffold
+import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.components.ProgressPill
-import dev.kevin.kevrebus.ui.game.drawPictogram
-import dev.kevin.kevrebus.ui.text.stageName
+import dev.kevin.kevrebus.ui.components.RebusIcons
+import dev.kevin.kevrebus.ui.game.drawSketch
+import dev.kevin.kevrebus.ui.text.worldName
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.GareColors
-import dev.kevin.kevrebus.ui.theme.GareTheme
+import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
-import dev.kevin.kevrebus.ui.theme.colors
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -63,7 +69,10 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet de route : une page par gare, tamponnée quand ses dix niveaux sont gagnés. */
+/**
+ * Le carnet des proverbes : une page par monde, marquée de son emblème quand ses vingt niveaux sont
+ * gagnés, puis tous les proverbes trouvés, avec leur sens et leur origine, à relire quand on veut.
+ */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -77,70 +86,90 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = GareTheme.type.bodyStrong,
+                style = RebusTheme.type.bodyStrong,
             )
-            state.stages.forEach { Stage(it) }
+            state.worlds.forEach { World(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = GareTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = RebusTheme.type.body)
+            }
+            if (state.proverbs.isNotEmpty()) {
+                Text(
+                    stringResource(Res.string.album_found),
+                    style = RebusTheme.type.heading,
+                    modifier = Modifier.padding(top = Spacing.s).semantics { heading() },
+                )
+                state.proverbs.forEach { Saying(it) }
             }
         }
     }
 }
 
 @Composable
-private fun Stage(card: StageCard) {
+private fun World(card: WorldCard) {
     val reached = card.won > 0 || card.current
     val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) GareColors.Paper else GareColors.SandDeep)
-            .border(Dimens.border, if (card.current) GareColors.Action else GareColors.SandLine, shape)
+            .background(if (reached) RebusColors.Paper else RebusColors.CreamDeep)
+            .border(Dimens.border, if (card.current) RebusColors.Action else RebusColors.CreamLine, shape)
             .padding(Spacing.m)
-            .testTag("gare-${card.index}"),
+            .testTag("monde-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        Stamp(card)
+        Emblem(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = GareTheme.type.heading)
+            Text(stringResource(worldName(card.index)), style = RebusTheme.type.heading)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                ProgressPill(card.won / Campaign.WORLD.toFloat(), Modifier.fillMaxWidth())
                 Text(
-                    stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
+                    stringResource(Res.string.album_progress, card.won, Campaign.WORLD) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
-                    style = GareTheme.type.label,
+                    style = RebusTheme.type.label,
                 )
             } else {
-                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = GareTheme.type.label)
+                Text(stringResource(Res.string.album_locked, card.index * Campaign.WORLD + 1), style = RebusTheme.type.label)
             }
         }
     }
 }
 
-/** Le tampon de la gare : à l'encre de sa couleur une fois gagné, en creux sinon. */
+/** Un proverbe trouvé : le texte, puis son sens et son origine. */
 @Composable
-private fun Stamp(card: StageCard) {
-    val dest = Dest.entries[card.index % Dest.entries.size]
-    val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
+private fun Saying(rebus: Rebus) {
+    Panel(Modifier.fillMaxWidth()) {
+        Text("« ${rebus.answer} »", style = RebusTheme.type.bodyStrong)
+        Text(rebus.meaning, style = RebusTheme.type.body)
+        Text(rebus.origin, style = RebusTheme.type.caption)
+    }
+}
+
+/** L'emblème du monde, tamponné une fois le monde fini, en creux sinon. */
+@Composable
+private fun Emblem(card: WorldCard) {
+    val label = stringResource(if (card.done) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
-        if (card.stamped) {
+        if (card.done) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(dest.colors.dark, r * OUTER, c, style = Stroke(r * RING))
-                drawCircle(dest.colors.dark, r * INNER, c, style = Stroke(r * THIN))
-                drawPictogram(dest, c, r, dest.colors.dark)
+                drawCircle(RebusColors.GoldDeep, r * OUTER, c, style = Stroke(r * RING))
+                val side = r * INNER * 2 * PICTO_SHARE
+                drawSketch(EMBLEMS[card.index % EMBLEMS.size].art, Offset(c.x - side / 2, c.y - side / 2), side)
             }
         } else {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(RebusIcons.Lock, contentDescription = null, tint = RebusColors.InkFaint, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
+
+/** Un dessin par monde : le chat, l'écrit, l'arbre à palabres, le village, la musique du griot, la bibliothèque. */
+private val EMBLEMS = listOf(Farm.CHAT, Tools.ECRIT, Land.ARBRE, Land.VILLAGE, People.MUSIQUE, Tools.BIBLIOTHEQUE)
 
 private const val STAMP_TILT = -12f
 private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
-private const val THIN = 0.04f
+private const val PICTO_SHARE = 0.75f

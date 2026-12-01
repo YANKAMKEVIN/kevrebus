@@ -33,7 +33,8 @@ fun GameScreen(
 
 /**
  * L'écran de jeu. De haut en bas, toujours au même endroit : la barre du niveau, le bandeau de
- * conseil (hauteur fixe : le plateau ne bouge jamais), le plateau, puis les trois outils sous le pouce.
+ * conseil (hauteur fixe : le plateau ne bouge jamais), le plateau (rébus puis tuiles), puis les
+ * trois outils sous le pouce.
  */
 @Composable
 fun GameScreenContent(
@@ -47,12 +48,12 @@ fun GameScreenContent(
     ScreenBackground(Modifier.testTag("ecran-partie")) {
         Column(Modifier.fillMaxSize()) {
             GameTopBar(state, onEvent)
-            MessageStrip(state)
+            MessageStrip(state, onEvent)
             BoardView(
                 state = state,
                 scene = scene,
                 now = now,
-                onTap = { onEvent(GameEvent.BusTapped(it)) },
+                onEvent = onEvent,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             )
             GameToolBar(state, onEvent)
@@ -60,7 +61,7 @@ fun GameScreenContent(
         when (val overlay = state.overlay) {
             Overlay.None -> Unit
             Overlay.Pause -> PauseSheet(onEvent)
-            is Overlay.Won -> WinOverlay(overlay, state.mode, onEvent, onStar, onChest)
+            is Overlay.Won -> WinOverlay(overlay, state.mode, state.game.rebus, onEvent, onStar, onChest)
             is Overlay.Lost -> LostOverlay(overlay, state.canUndo, onEvent)
         }
     }

@@ -1,15 +1,30 @@
 package dev.kevin.kevrebus.domain.campaign
 
-import dev.kevin.kevrebus.domain.generator.GenParams
-import dev.kevin.kevrebus.domain.generator.LevelGenerator
-import dev.kevin.kevrebus.domain.model.Level
+import dev.kevin.kevrebus.domain.content.Content
+import dev.kevin.kevrebus.domain.model.Puzzle
+import dev.kevin.kevrebus.domain.model.slots
+import dev.kevin.kevrebus.domain.rules.Dealer
+import dev.kevin.kit.random.Mulberry32
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** Le proverbe du jour : le même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    /** Les proverbes (à partir du troisième monde). */
+    private const val FIRST = 2 * Campaign.WORLD
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun index(day: Long): Int {
+        val count = Content.ALL.size - FIRST
+        return FIRST + Mulberry32(DAY_SEED + day).nextInt(count)
+    }
+
+    fun puzzle(day: Long): Puzzle {
+        val rebus = Content.ALL[index(day)]
+        val pool =
+            Content.ALL.subList(FIRST, Content.ALL.size).filter { it !== rebus }.flatMap { r ->
+                r.hiddenParts.map { r.parts[it].text }
+            }
+        val total = rebus.slots().size + rebus.traps.size + DECOYS
+        return Puzzle(rebus, Dealer.deal(rebus, DAY_SEED + day, total, pool))
+    }
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -30,5 +45,6 @@ object Daily {
         streak: Int,
     ): Int = if (day - lastDay <= 1) streak else 0
 
+    private const val DECOYS = 3
     private const val DAY_SEED = 500_000L
 }

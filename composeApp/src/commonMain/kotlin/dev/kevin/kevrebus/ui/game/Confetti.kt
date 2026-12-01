@@ -14,8 +14,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevrebus.domain.model.Dest
-import dev.kevin.kevrebus.ui.theme.colors
+import dev.kevin.kevrebus.art.Ink
+import dev.kevin.kevrebus.ui.theme.color
 import kotlin.random.Random
 
 private class Piece(
@@ -28,7 +28,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis aux couleurs des destinations : deux secondes, puis plus rien n'est dessiné. */
+/** Pluie de confettis aux couleurs des dessins : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -42,7 +42,7 @@ fun Confetti(modifier: Modifier = Modifier) {
                     sway = random.nextFloat() * 2f - 1f,
                     spin = random.nextFloat() * MAX_SPIN,
                     size = MIN_SIZE + random.nextFloat() * (1f - MIN_SIZE),
-                    color = Dest.entries[it % Dest.entries.size].colors.main,
+                    color = COLORS[it % COLORS.size].color,
                 )
             }
         }
@@ -89,3 +89,5 @@ private const val MIN_SIZE = 0.5f
 private const val PIECE_WIDTH = 0.035f
 private const val FALL = 0.75f
 private const val SWAY = 1.5f
+
+private val COLORS = listOf(Ink.RED, Ink.YELLOW, Ink.BLUE, Ink.GREEN, Ink.PINK, Ink.ORANGE, Ink.PURPLE)

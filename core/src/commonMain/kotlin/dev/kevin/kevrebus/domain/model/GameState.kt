@@ -1,79 +1,63 @@
 package dev.kevin.kevrebus.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
-enum class Status { PLAYING, WON, LOST }
-
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+enum class Status { PLAYING, WON }
 
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : les cases ([slots]) et ce qu'on y a posé ([placed], l'identifiant d'une tuile
+ * ou `null`), les tuiles du plateau, les morceaux révélés par l'indice ([locked], on n'y touche plus)
+ * et les morceaux faux après une réponse complète ([wrong], vide tant qu'on n'a pas tout rempli).
  */
 data class GameState(
-    val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
-    val status: Status,
-    val loss: LossReason? = null,
+    val rebus: Rebus,
+    val slots: List<Slot>,
+    val tiles: List<Tile>,
+    val placed: List<Int?>,
+    val locked: Set<Int> = emptySet(),
+    val wrong: List<Int> = emptyList(),
+    val status: Status = Status.PLAYING,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    /** Où est posée la tuile [tileId] (indice de case), ou -1 si elle est dans le plateau. */
+    fun slotOf(tileId: Int): Int = placed.indexOf(tileId)
 
-    val remaining: Int get() = level.queue.size - served
+    fun isFree(tileId: Int): Boolean = tileId !in placed
 
-    val freeSlots: Int get() = quay.count { it == null }
+    val full: Boolean get() = placed.all { it != null }
+
+    val firstEmpty: Int get() = placed.indexOfFirst { it == null }
+
+    fun text(tileId: Int): String = tiles.first { it.id == tileId }.text
+
+    /** Le morceau [part] est-il juste (toutes ses cases portent le bon texte) ? */
+    fun partRight(part: Int): Boolean =
+        slots.indices.filter { slots[it].part == part }.all { s -> placed[s]?.let { text(it) } == slots[s].text }
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
-
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
+/** Ce qu'un geste a changé, pour l'animation et les sons. */
 sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
+    data class Placed(
+        val tileId: Int,
         val slot: Int,
     ) : MoveEvent
 
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
+    data class Removed(
+        val tileId: Int,
         val slot: Int,
     ) : MoveEvent
+
+    /** Toutes les cases sont pleines mais des morceaux sont faux. */
+    data class Wrong(
+        val parts: List<Int>,
+    ) : MoveEvent
+
+    data object Solved : MoveEvent
 }
 
-/** Résultat d'un toucher sur un minibus. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
     data class Moved(
         val state: GameState,
         val events: List<MoveEvent>,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
-    ) : MoveResult
-
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Geste sans effet (case révélée, tuile déjà posée, partie finie). */
     data object Ignored : MoveResult
 }

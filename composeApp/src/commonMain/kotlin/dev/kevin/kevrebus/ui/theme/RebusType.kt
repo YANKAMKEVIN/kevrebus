@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.Font
  * Nunito pour le texte. Échelle courte : six tailles.
  */
 @Immutable
-data class GareTypography(
+data class RebusTypography(
     /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
     val display: TextStyle,
     val title: TextStyle,
@@ -31,10 +31,12 @@ data class GareTypography(
     val bodyStrong: TextStyle,
     val label: TextStyle,
     val caption: TextStyle,
+    /** Texte des tuiles et des mots du plateau (la taille est fixée par la géométrie). */
+    val board: TextStyle,
 )
 
 @Composable
-fun gareTypography(): GareTypography {
+fun rebusTypography(): RebusTypography {
     val round =
         FontFamily(
             Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
@@ -46,27 +48,41 @@ fun gareTypography(): GareTypography {
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    return GareTypography(
-        display = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, color = GareColors.Sun),
-        title = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, color = GareColors.Ink),
+    return RebusTypography(
+        display =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.Bold,
+                fontSize = 40.sp,
+                lineHeight = 44.sp,
+                color = RebusColors.Gold,
+            ),
+        title =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.Bold,
+                fontSize = 28.sp,
+                lineHeight = 32.sp,
+                color = RebusColors.Ink,
+            ),
         heading =
             TextStyle(
                 fontFamily = round,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 20.sp,
                 lineHeight = 24.sp,
-                color = GareColors.Ink,
+                color = RebusColors.Ink,
             ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = GareColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = GareColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = GareColors.Ink),
+        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = RebusColors.White),
+        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = RebusColors.Ink),
+        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = RebusColors.Ink),
         bodyStrong =
             TextStyle(
                 fontFamily = sans,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                color = GareColors.Ink,
+                color = RebusColors.Ink,
             ),
         label =
             TextStyle(
@@ -74,7 +90,7 @@ fun gareTypography(): GareTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,
-                color = GareColors.InkSoft,
+                color = RebusColors.InkSoft,
             ),
         caption =
             TextStyle(
@@ -82,9 +98,10 @@ fun gareTypography(): GareTypography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
-                color = GareColors.InkSoft,
+                color = RebusColors.InkSoft,
             ),
+        board = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, color = RebusColors.Ink),
     )
 }
 
-val LocalGareTypography = staticCompositionLocalOf<GareTypography> { error("GareTheme absent") }
+val LocalRebusTypography = staticCompositionLocalOf<RebusTypography> { error("RebusTheme absent") }
