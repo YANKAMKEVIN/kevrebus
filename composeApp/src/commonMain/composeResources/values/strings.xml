@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Rébus\net Proverbes</string>
+    <string name="app_title" translatable="false">Rébus\net Proverbes</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -8,6 +8,7 @@
     <string name="home_daily_locked">Proverbe du jour dès le niveau %1$d</string>
     <string name="home_daily_done">Proverbe du jour trouvé</string>
     <string name="home_daily_pitch">Un proverbe par jour, le même pour tous</string>
+    <string name="rebus_in_french">Les rébus se lisent en français : dis les dessins à voix haute, en français.</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
@@ -123,4 +124,6 @@
         <item quantity="one">Et %1$d niveau gagné au-delà du chemin.</item>
         <item quantity="other">Et %1$d niveaux gagnés au-delà du chemin.</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

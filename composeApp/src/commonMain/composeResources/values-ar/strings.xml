@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">استئناف المستوى %1$d</string>
+    <string name="home_daily_locked">مثل اليوم بدءًا من المستوى %1$d</string>
+    <string name="home_daily_done">تم العثور على مثل اليوم</string>
+    <string name="home_daily_pitch">مثل واحد كل يوم، هو نفسه للجميع</string>
+    <string name="rebus_in_french">تُقرأ الألغاز المصوّرة بالفرنسية: انطق الرسوم بصوت عالٍ، بالفرنسية.</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجمات</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مستوى</item>
+        <item quantity="one">صندوق بعد مستوى واحد</item>
+        <item quantity="two">صندوق بعد مستويين</item>
+        <item quantity="few">صندوق بعد %1$d مستويات</item>
+        <item quantity="many">صندوق بعد %1$d مستوى</item>
+        <item quantity="other">صندوق بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">سوق المقاطع</string>
+    <string name="world_1">ورشة الحروف</string>
+    <string name="world_2">شجرة المجلس</string>
+    <string name="world_3">كوخ الحكماء</string>
+    <string name="world_4">الراوي المشاكس</string>
+    <string name="world_5">المكتبة الكبرى</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_daily">مثل اليوم</string>
+    <string name="game_beyond">ما بعد الطريق</string>
+    <string name="game_word">أي كلمة فرنسية تسمع؟</string>
+    <string name="game_proverb">أكمل المثل الفرنسي</string>
+    <string name="slot_empty">الخانة %1$d، فارغة</string>
+    <string name="slot_filled">الخانة %1$d: %2$s. المس لإفراغها.</string>
+    <string name="slot_locked">الخانة %1$d: %2$s، مكشوفة</string>
+    <string name="slot_wrong">غير صحيح</string>
+    <string name="tile_label">قطعة %1$s</string>
+    <string name="rebus_drawing">رسم: %1$s</string>
+    <string name="rebus_letter">الحرف %1$s</string>
+    <string name="rebus_number">العدد %1$d</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إفراغ</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">المس القطعة التي تقول بالفرنسية ما يظهر في الرسم.</string>
+    <string name="lesson_sounds">اقرأ الرسوم بصوت عالٍ بالفرنسية، واحدًا تلو الآخر: أي كلمة تسمع؟</string>
+    <string name="lesson_fix">خطأ؟ المس خانة ممتلئة: تعود قطعتها إلى الأسفل.</string>
+    <string name="lesson_hint">عالق؟ المصباح يشرح الرسوم، ثم يعطي الجواب.</string>
+    <string name="hint_reveal">إليك هذه القطعة. الباقي عليك!</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_letters">الحروف والأرقام التي تتكلم</string>
+    <string name="feature_proverbs">الأمثال بالصور</string>
+    <string name="feature_riddles">أحاجي الراوي</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، حركة بحركة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">قراءة موفقة!</string>
+    <string name="win_title_1">وجدتها!</string>
+    <string name="win_title_2">يا لها من أذن!</string>
+    <string name="win_title_3">حكيم كالشيوخ!</string>
+    <string name="win_title_4">أحسنت يا عالِم!</string>
+    <string name="win_title_5">هذا هو!</string>
+    <string name="win_title_6">حُلّ اللغز!</string>
+    <string name="win_title_7">جدير بالراوي!</string>
+    <string name="win_praise_3">بلا أخطاء ولا تلميحات: ممتاز.</string>
+    <string name="win_praise_2">دون أي تلميح: أحسنت اللعب.</string>
+    <string name="win_praise_1">وجدتها، بقليل من المساعدة.</string>
+    <string name="win_meaning">ماذا يعني</string>
+    <string name="win_origin">من أين جاء</string>
+    <string name="win_chest_open">فُتح الصندوق! صفحة من «%1$s» تنضم إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">كدت تنجح!</string>
+    <plurals name="lost_text">
+        <item quantity="zero">%1$d قطعة غير صحيحة: مشطوبة بعلامة.</item>
+        <item quantity="one">قطعة واحدة غير صحيحة: مشطوبة بعلامة.</item>
+        <item quantity="two">قطعتان غير صحيحتين: مشطوبتان بعلامة.</item>
+        <item quantity="few">%1$d قطع غير صحيحة: مشطوبة بعلامة.</item>
+        <item quantity="many">%1$d قطعة غير صحيحة: مشطوبة بعلامة.</item>
+        <item quantity="other">%1$d قطعة غير صحيحة: مشطوبة بعلامة.</item>
+    </plurals>
+    <string name="lost_retry">إعادة المحاولة</string>
+    <string name="lost_undo">التراجع عن آخر قطعة</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">اقرأ الرسوم بصوت عالٍ بالفرنسية: قطة («chat») وقِدر («pot») تعطيان «chapeau»، أي قبعة.</string>
+    <string name="how_2">المس القطع لتملأ الخانات بالترتيب. تُفرَغ الخانة الممتلئة بلمسة.</string>
+    <string name="how_3">الحروف والأرقام تُقرأ أيضًا بالفرنسية: K + C = «cassé»، و100 = «cent».</string>
+    <string name="how_4">يشرح التلميح الرسوم أولًا، ثم يعطي القطعة إن طلبته مرة أخرى.</string>
+    <string name="settings_fair">لا إعلانات هنا، ولا مشتريات، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يُلعب دون اتصال.</string>
+    <string name="settings_reset">محو تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمحو كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">دفتر الأمثال</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">اكتمل العالم</string>
+    <string name="album_stamp_todo">للاكتشاف</string>
+    <string name="album_found">الأمثال التي وجدتها</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى رُبح بعد الطريق.</item>
+        <item quantity="one">ومستوى واحد رُبح بعد الطريق.</item>
+        <item quantity="two">ومستويان رُبحا بعد الطريق.</item>
+        <item quantity="few">و%1$d مستويات رُبحت بعد الطريق.</item>
+        <item quantity="many">و%1$d مستوى رُبح بعد الطريق.</item>
+        <item quantity="other">و%1$d مستوى رُبح بعد الطريق.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

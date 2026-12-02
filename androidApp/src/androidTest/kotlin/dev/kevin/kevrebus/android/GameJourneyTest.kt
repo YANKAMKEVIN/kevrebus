@@ -20,6 +20,9 @@ import dev.kevin.kevrebus.domain.model.MoveResult
 import dev.kevin.kevrebus.domain.model.Puzzle
 import dev.kevin.kevrebus.domain.model.slots
 import dev.kevin.kevrebus.domain.rules.Rules
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,6 +53,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // Les émulateurs de CI sont en anglais : on joue en français, comme le vérifie ce parcours.
+        LanguagePreference(AndroidStore(context, "kevrebus")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }

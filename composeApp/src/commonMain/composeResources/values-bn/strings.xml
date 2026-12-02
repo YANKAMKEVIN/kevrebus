@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">স্তর %1$d আবার শুরু করুন</string>
+    <string name="home_daily_locked">আজকের প্রবাদ স্তর %1$d থেকে</string>
+    <string name="home_daily_done">আজকের প্রবাদ পাওয়া গেছে</string>
+    <string name="home_daily_pitch">দিনে একটি প্রবাদ, সবার জন্য একই</string>
+    <string name="rebus_in_french">ধাঁধাগুলো ফরাসিতে পড়তে হয়: ছবিগুলো জোরে, ফরাসিতে বলুন।</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d তারা</item>
+        <item quantity="other">%1$d তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d স্তর পরে সিন্দুক</item>
+        <item quantity="other">%1$d স্তর পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">অক্ষরের বাজার</string>
+    <string name="world_1">বর্ণের কারখানা</string>
+    <string name="world_2">আড্ডার গাছ</string>
+    <string name="world_3">প্রবীণদের কুটির</string>
+    <string name="world_4">দুষ্টু কথক</string>
+    <string name="world_5">বড় গ্রন্থাগার</string>
+
+    <!-- Partie -->
+    <string name="game_level">স্তর %1$d</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_daily">আজকের প্রবাদ</string>
+    <string name="game_beyond">পথের ওপারে</string>
+    <string name="game_word">কোন ফরাসি শব্দ শুনতে পাচ্ছেন?</string>
+    <string name="game_proverb">ফরাসি প্রবাদটি সম্পূর্ণ করুন</string>
+    <string name="slot_empty">ঘর %1$d, খালি</string>
+    <string name="slot_filled">ঘর %1$d: %2$s। খালি করতে ছুঁয়ে দিন।</string>
+    <string name="slot_locked">ঘর %1$d: %2$s, প্রকাশিত</string>
+    <string name="slot_wrong">ঠিক নয়</string>
+    <string name="tile_label">টাইল %1$s</string>
+    <string name="rebus_drawing">ছবি: %1$s</string>
+    <string name="rebus_letter">অক্ষর %1$s</string>
+    <string name="rebus_number">সংখ্যা %1$d</string>
+    <string name="tool_undo">পূর্বাবস্থায় ফেরান</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_restart">খালি করুন</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">যে টাইলটি ফরাসিতে বলে ছবিতে কী আছে, সেটি ছুঁয়ে দিন।</string>
+    <string name="lesson_sounds">ছবিগুলো একটার পর একটা ফরাসিতে জোরে পড়ুন: কোন শব্দ শুনতে পাচ্ছেন?</string>
+    <string name="lesson_fix">ভুল হয়েছে? ভরা ঘর ছুঁয়ে দিন: তার টাইল নিচে ফিরে যাবে।</string>
+    <string name="lesson_hint">আটকে গেছেন? বাল্ব ছবিগুলো বুঝিয়ে দেয়, তারপর উত্তর দেয়।</string>
+    <string name="hint_reveal">এই নিন এই টুকরো। বাকিটা আপনার!</string>
+    <string name="upcoming">স্তর %1$d: %2$s</string>
+    <string name="feature_letters">কথা বলা অক্ষর আর সংখ্যা</string>
+    <string name="feature_proverbs">ছবিতে প্রবাদ</string>
+    <string name="feature_riddles">কথকের ধাঁধা</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার খেলা প্রতিটি চালসহ সংরক্ষিত আছে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">আবার শুরু করুন</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">দারুণ পড়েছেন!</string>
+    <string name="win_title_1">পাওয়া গেছে!</string>
+    <string name="win_title_2">কী কান!</string>
+    <string name="win_title_3">প্রবীণের মতো জ্ঞানী!</string>
+    <string name="win_title_4">সাবাশ, পণ্ডিত!</string>
+    <string name="win_title_5">ঠিক তাই!</string>
+    <string name="win_title_6">ধাঁধার সমাধান!</string>
+    <string name="win_title_7">কথকের যোগ্য!</string>
+    <string name="win_praise_3">কোনো ভুল নেই, কোনো সংকেত নেই: নিখুঁত।</string>
+    <string name="win_praise_2">একটিও সংকেত নেই: দারুণ খেলেছেন।</string>
+    <string name="win_praise_1">পাওয়া গেছে, একটু সাহায্য নিয়ে।</string>
+    <string name="win_meaning">এর মানে</string>
+    <string name="win_origin">কোথা থেকে এসেছে</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! «%1$s»-এর একটি পাতা আপনার খাতায় যোগ হলো।</string>
+    <string name="win_unlock">পরের স্তরে: %1$s।</string>
+    <string name="win_continue">এগিয়ে যান</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">প্রায় হয়ে গেছে!</string>
+    <plurals name="lost_text">
+        <item quantity="one">%1$dটি টুকরো ঠিক নয়: সেটি কেটে দেওয়া হয়েছে।</item>
+        <item quantity="other">%1$dটি টুকরো ঠিক নয়: সেগুলো কেটে দেওয়া হয়েছে।</item>
+    </plurals>
+    <string name="lost_retry">আবার চেষ্টা করুন</string>
+    <string name="lost_undo">শেষ টাইলটি ফিরিয়ে নিন</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">ছবিগুলো ফরাসিতে জোরে পড়ুন: বিড়াল («chat») আর পাত্র («pot») মিলে হয় «chapeau», মানে টুপি।</string>
+    <string name="how_2">ঘরগুলো ক্রমানুসারে ভরতে টাইল ছুঁয়ে দিন। ভরা ঘর একবার ছুঁলেই খালি হয়।</string>
+    <string name="how_3">অক্ষর আর সংখ্যাও ফরাসিতে পড়তে হয়: K + C = «cassé», 100 = «cent»।</string>
+    <string name="how_4">সংকেত প্রথমে ছবিগুলো বুঝিয়ে দেয়, আবার চাইলে টুকরোটি দেয়।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন, কেনাকাটা, জীবন, অপেক্ষা বা অ্যাকাউন্ট নেই। সবকিছু অফলাইনে খেলা যায়।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">প্রবাদের খাতা</string>
+    <string name="album_progress">%1$d / %2$d স্তর</string>
+    <string name="album_locked">স্তর %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">জগৎ সম্পূর্ণ</string>
+    <string name="album_stamp_todo">আবিষ্কার বাকি</string>
+    <string name="album_found">পাওয়া প্রবাদ</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর পথের ওপারে %1$d স্তর জেতা হয়েছে।</item>
+        <item quantity="other">আর পথের ওপারে %1$d স্তর জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

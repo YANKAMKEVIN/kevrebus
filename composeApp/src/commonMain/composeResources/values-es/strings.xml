@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar el nivel %1$d</string>
+    <string name="home_daily_locked">Refrán del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Refrán del día encontrado</string>
+    <string name="home_daily_pitch">Un refrán al día, el mismo para todos</string>
+    <string name="rebus_in_french">Los jeroglíficos se leen en francés: di los dibujos en voz alta, en francés.</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">El mercado de las sílabas</string>
+    <string name="world_1">El taller de las letras</string>
+    <string name="world_2">El árbol de la palabra</string>
+    <string name="world_3">La choza de los ancianos</string>
+    <string name="world_4">El griot pícaro</string>
+    <string name="world_5">La gran biblioteca</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_daily">Refrán del día</string>
+    <string name="game_beyond">Más allá del camino</string>
+    <string name="game_word">¿Qué palabra francesa oyes?</string>
+    <string name="game_proverb">Completa el refrán francés</string>
+    <string name="slot_empty">Casilla %1$d, vacía</string>
+    <string name="slot_filled">Casilla %1$d: %2$s. Toca para vaciarla.</string>
+    <string name="slot_locked">Casilla %1$d: %2$s, revelada</string>
+    <string name="slot_wrong">no es correcto</string>
+    <string name="tile_label">Ficha %1$s</string>
+    <string name="rebus_drawing">Dibujo: %1$s</string>
+    <string name="rebus_letter">Letra %1$s</string>
+    <string name="rebus_number">Número %1$d</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Vaciar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">Toca la ficha que dice, en francés, lo que muestra el dibujo.</string>
+    <string name="lesson_sounds">Lee los dibujos en voz alta en francés, uno tras otro: ¿qué palabra oyes?</string>
+    <string name="lesson_fix">¿Un error? Toca una casilla llena: su ficha vuelve abajo.</string>
+    <string name="lesson_hint">¿Atascado? La bombilla explica los dibujos y luego da la respuesta.</string>
+    <string name="hint_reveal">Aquí tienes este trozo. ¡Ahora te toca a ti!</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_letters">las letras y los números que hablan</string>
+    <string name="feature_proverbs">los refranes en imágenes</string>
+    <string name="feature_riddles">las adivinanzas del griot</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida está guardada, jugada a jugada.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Bien leído!</string>
+    <string name="win_title_1">¡Encontrado!</string>
+    <string name="win_title_2">¡Qué oído!</string>
+    <string name="win_title_3">¡Sabio como un anciano!</string>
+    <string name="win_title_4">¡Bravo, erudito!</string>
+    <string name="win_title_5">¡Eso es!</string>
+    <string name="win_title_6">¡Jeroglífico resuelto!</string>
+    <string name="win_title_7">¡Digno de un griot!</string>
+    <string name="win_praise_3">Sin errores ni pistas: perfecto.</string>
+    <string name="win_praise_2">Sin una sola pista: bien jugado.</string>
+    <string name="win_praise_1">Encontrado, con una pequeña ayuda.</string>
+    <string name="win_meaning">Lo que quiere decir</string>
+    <string name="win_origin">De dónde viene</string>
+    <string name="win_chest_open">¡Cofre abierto! Una página de «%1$s» se une a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">¡Casi!</string>
+    <plurals name="lost_text">
+        <item quantity="one">%1$d trozo no es correcto: está tachado.</item>
+        <item quantity="other">%1$d trozos no son correctos: están tachados.</item>
+    </plurals>
+    <string name="lost_retry">Reintentar</string>
+    <string name="lost_undo">Deshacer la última ficha</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibraciones</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Lee los dibujos en voz alta en francés: un gato («chat») y una olla («pot») dan «chapeau», sombrero.</string>
+    <string name="how_2">Toca las fichas para llenar las casillas en orden. Una casilla llena se vacía con un toque.</string>
+    <string name="how_3">Las letras y los números también se leen, en francés: K + C = «cassé», 100 = «cent».</string>
+    <string name="how_4">La pista primero explica los dibujos y luego da el trozo si vuelves a pedirla.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo se juega sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">Cuaderno de refranes</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Mundo terminado</string>
+    <string name="album_stamp_todo">Por descubrir</string>
+    <string name="album_found">Refranes encontrados</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá del camino.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá del camino.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

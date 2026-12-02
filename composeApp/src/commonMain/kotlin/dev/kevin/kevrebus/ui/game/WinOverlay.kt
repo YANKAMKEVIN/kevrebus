@@ -66,6 +66,8 @@ import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.components.ProgressPill
 import dev.kevin.kevrebus.ui.components.RebusIcons
 import dev.kevin.kevrebus.ui.text.label
+import dev.kevin.kevrebus.ui.text.meaningOf
+import dev.kevin.kevrebus.ui.text.originOf
 import dev.kevin.kevrebus.ui.text.victoryTitle
 import dev.kevin.kevrebus.ui.text.worldName
 import dev.kevin.kevrebus.ui.theme.Dimens
@@ -181,9 +183,9 @@ private fun Saying(rebus: Rebus) {
     )
     if (rebus.kind == RebusKind.PROVERB) {
         Text(stringResource(Res.string.win_meaning), style = RebusTheme.type.label)
-        Text(rebus.meaning, style = RebusTheme.type.body)
+        Text(meaningOf(rebus), style = RebusTheme.type.body)
         Text(stringResource(Res.string.win_origin), style = RebusTheme.type.label)
-        Text(rebus.origin, style = RebusTheme.type.body)
+        Text(originOf(rebus), style = RebusTheme.type.body)
     }
 }
 

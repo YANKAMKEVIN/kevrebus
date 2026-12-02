@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Peribahasa hari ini mulai level %1$d</string>
+    <string name="home_daily_done">Peribahasa hari ini sudah ditemukan</string>
+    <string name="home_daily_pitch">Satu peribahasa sehari, sama untuk semua</string>
+    <string name="rebus_in_french">Rebus dibaca dalam bahasa Prancis: ucapkan gambarnya keras-keras, dalam bahasa Prancis.</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">Pasar suku kata</string>
+    <string name="world_1">Bengkel huruf</string>
+    <string name="world_2">Pohon musyawarah</string>
+    <string name="world_3">Pondok para tetua</string>
+    <string name="world_4">Griot yang jenaka</string>
+    <string name="world_5">Perpustakaan besar</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_daily">Peribahasa hari ini</string>
+    <string name="game_beyond">Di luar jalur</string>
+    <string name="game_word">Kata Prancis apa yang kamu dengar?</string>
+    <string name="game_proverb">Lengkapi peribahasa Prancis ini</string>
+    <string name="slot_empty">Kotak %1$d, kosong</string>
+    <string name="slot_filled">Kotak %1$d: %2$s. Ketuk untuk mengosongkan.</string>
+    <string name="slot_locked">Kotak %1$d: %2$s, terbuka</string>
+    <string name="slot_wrong">belum benar</string>
+    <string name="tile_label">Ubin %1$s</string>
+    <string name="rebus_drawing">Gambar: %1$s</string>
+    <string name="rebus_letter">Huruf %1$s</string>
+    <string name="rebus_number">Angka %1$d</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Kosongkan</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">Ketuk ubin yang menyebut, dalam bahasa Prancis, apa yang ada di gambar.</string>
+    <string name="lesson_sounds">Baca gambar keras-keras dalam bahasa Prancis, satu per satu: kata apa yang kamu dengar?</string>
+    <string name="lesson_fix">Salah? Ketuk kotak yang terisi: ubinnya kembali ke bawah.</string>
+    <string name="lesson_hint">Buntu? Bola lampu menjelaskan gambarnya, lalu memberi jawabannya.</string>
+    <string name="hint_reveal">Ini potongannya. Sisanya giliranmu!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_letters">huruf dan angka yang berbicara</string>
+    <string name="feature_proverbs">peribahasa bergambar</string>
+    <string name="feature_riddles">teka-teki sang griot</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, langkah demi langkah.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Bacaan yang tepat!</string>
+    <string name="win_title_1">Ketemu!</string>
+    <string name="win_title_2">Telinga yang tajam!</string>
+    <string name="win_title_3">Bijak seperti tetua!</string>
+    <string name="win_title_4">Hebat, cendekia!</string>
+    <string name="win_title_5">Itu dia!</string>
+    <string name="win_title_6">Rebus terpecahkan!</string>
+    <string name="win_title_7">Layak jadi griot!</string>
+    <string name="win_praise_3">Tanpa salah dan tanpa petunjuk: sempurna.</string>
+    <string name="win_praise_2">Tanpa satu pun petunjuk: bagus sekali.</string>
+    <string name="win_praise_1">Ketemu, dengan sedikit bantuan.</string>
+    <string name="win_meaning">Artinya</string>
+    <string name="win_origin">Asal-usulnya</string>
+    <string name="win_chest_open">Peti terbuka! Satu halaman “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">Hampir!</string>
+    <plurals name="lost_text">
+        <item quantity="other">%1$d potongan belum benar: sudah dicoret.</item>
+    </plurals>
+    <string name="lost_retry">Coba lagi</string>
+    <string name="lost_undo">Urungkan ubin terakhir</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Baca gambar keras-keras dalam bahasa Prancis: kucing (“chat”) dan pot (“pot”) menjadi “chapeau”, topi.</string>
+    <string name="how_2">Ketuk ubin untuk mengisi kotak secara berurutan. Ketuk kotak yang terisi untuk mengosongkannya.</string>
+    <string name="how_3">Huruf dan angka juga dibaca, dalam bahasa Prancis: K + C = “cassé”, 100 = “cent”.</string>
+    <string name="how_4">Petunjuk menjelaskan gambarnya dulu, lalu memberi potongannya jika kamu meminta lagi.</string>
+    <string name="settings_fair">Tanpa iklan, tanpa pembelian, tanpa nyawa, tanpa menunggu, tanpa akun. Semua bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus kemajuanku</string>
+    <string name="settings_reset_confirm">Ketuk lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">Buku peribahasa</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Dunia selesai</string>
+    <string name="album_stamp_todo">Untuk ditemukan</string>
+    <string name="album_found">Peribahasa yang ditemukan</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di luar jalur.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>
