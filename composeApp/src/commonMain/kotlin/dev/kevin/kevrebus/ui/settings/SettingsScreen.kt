@@ -34,8 +34,10 @@ import dev.kevin.kevrebus.resources.how_2
 import dev.kevin.kevrebus.resources.how_3
 import dev.kevin.kevrebus.resources.how_4
 import dev.kevin.kevrebus.resources.how_title
+import dev.kevin.kevrebus.resources.language_device
 import dev.kevin.kevrebus.resources.settings_fair
 import dev.kevin.kevrebus.resources.settings_haptics
+import dev.kevin.kevrebus.resources.settings_language
 import dev.kevin.kevrebus.resources.settings_music
 import dev.kevin.kevrebus.resources.settings_reset
 import dev.kevin.kevrebus.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = RebusColors.Action, checkedThumbColor = RebusColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = RebusTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), RebusTheme.type.bodyStrong, RebusColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = RebusTheme.type.heading, modifier = Modifier.semantics { heading() })

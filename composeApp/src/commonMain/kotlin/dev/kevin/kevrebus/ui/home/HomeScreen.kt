@@ -45,6 +45,7 @@ import dev.kevin.kevrebus.resources.home_daily_done
 import dev.kevin.kevrebus.resources.home_daily_locked
 import dev.kevin.kevrebus.resources.home_daily_pitch
 import dev.kevin.kevrebus.resources.home_resume
+import dev.kevin.kevrebus.resources.rebus_in_french
 import dev.kevin.kevrebus.resources.settings_title
 import dev.kevin.kevrebus.resources.stars
 import dev.kevin.kevrebus.resources.streak
@@ -63,6 +64,8 @@ import dev.kevin.kevrebus.ui.theme.Dimens
 import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.ui.i18n.LocalAppLanguage
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -101,6 +104,15 @@ fun HomeScreenContent(
                         fill = Brush.verticalGradient(listOf(RebusColors.White, RebusColors.Gold)),
                         outlineWidth = Dimens.logoOutline,
                     )
+                    if (LocalAppLanguage.current != AppLanguage.FRENCH) {
+                        // Les rébus jouent sur les sons du français : on prévient qui joue dans une autre langue.
+                        Text(
+                            stringResource(Res.string.rebus_in_french),
+                            Modifier.testTag("rebus-en-francais"),
+                            style = RebusTheme.type.label,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                     Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
                     Journey(state)
                 }

@@ -124,7 +124,7 @@ class GameSession(
     fun hint(): Pair<Hint, MoveResult?>? {
         val part = hintPart() ?: return null
         hints++
-        if (explained.add(part)) return Hint.Explain(part, HintText.explain(puzzle.rebus, part)) to null
+        if (explained.add(part)) return HintText.explain(puzzle.rebus, part) to null
         return Hint.Reveal(part) to play(Move.reveal(part))
     }
 

@@ -13,6 +13,8 @@ import dev.kevin.kevrebus.domain.session.Hint
 import dev.kevin.kevrebus.domain.session.HintText
 import dev.kevin.kevrebus.domain.session.Move
 import dev.kevin.kevrebus.domain.session.SavedRun
+import dev.kevin.kevrebus.domain.text.HintVoices
+import dev.kevin.kit.i18n.AppLanguage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -76,7 +78,7 @@ class SessionTest {
         val explain = assertIs<Hint.Explain>(first)
         assertEquals(0, explain.part)
         assertNull(none)
-        assertEquals("Un chat : lis à voix haute et garde le son, pas l'orthographe.", explain.text)
+        assertEquals("Un chat : lis à voix haute et garde le son, pas l'orthographe.", french(explain))
         val (second, moved) = s.hint()!!
         assertEquals(Hint.Reveal(0), second)
         assertIs<MoveResult.Moved>(moved)
@@ -107,10 +109,12 @@ class SessionTest {
     @Test
     fun `les indices parlent de lettres de nombres et de devinettes`() {
         val ciel = ProverbsRiddles.ALL.first()
-        val text = HintText.explain(ciel, ciel.hiddenParts.first())
+        val text = french(HintText.explain(ciel, ciel.hiddenParts.first()))
         assertEquals("Une scie puis la lettre L (« elle ») : dis-le vite, tu entends le mot caché, écrit autrement.", text)
         val fumee = ProverbsRiddles.ALL[1]
-        assertTrue(HintText.explain(fumee, fumee.hiddenParts[1]).startsWith("Le nombre 100 (« cent »)"))
-        assertTrue("ce que montre" in HintText.explain(fumee, fumee.hiddenParts[0]))
+        assertTrue(french(HintText.explain(fumee, fumee.hiddenParts[1])).startsWith("Le nombre 100 (« cent »)"))
+        assertTrue("ce que montre" in french(HintText.explain(fumee, fumee.hiddenParts[0])))
     }
+
+    private fun french(hint: Hint.Explain): String = HintVoices.of(AppLanguage.FRENCH).explain(hint)
 }

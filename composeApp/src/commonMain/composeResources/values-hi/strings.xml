@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज की कहावत स्तर %1$d से</string>
+    <string name="home_daily_done">आज की कहावत मिल गई</string>
+    <string name="home_daily_pitch">रोज़ एक कहावत, सबके लिए एक जैसी</string>
+    <string name="rebus_in_french">पहेलियाँ फ़्रेंच में पढ़ी जाती हैं: चित्रों को ज़ोर से, फ़्रेंच में बोलें।</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d स्तर बाद संदूक</item>
+        <item quantity="other">%1$d स्तर बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">अक्षरों का बाज़ार</string>
+    <string name="world_1">वर्णों की कार्यशाला</string>
+    <string name="world_2">चौपाल का पेड़</string>
+    <string name="world_3">बुज़ुर्गों की झोपड़ी</string>
+    <string name="world_4">नटखट ग्रियो</string>
+    <string name="world_5">बड़ा पुस्तकालय</string>
+
+    <!-- Partie -->
+    <string name="game_level">स्तर %1$d</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_daily">आज की कहावत</string>
+    <string name="game_beyond">रास्ते से आगे</string>
+    <string name="game_word">आपको कौन-सा फ़्रेंच शब्द सुनाई देता है?</string>
+    <string name="game_proverb">फ़्रेंच कहावत पूरी करें</string>
+    <string name="slot_empty">खाना %1$d, खाली</string>
+    <string name="slot_filled">खाना %1$d: %2$s। खाली करने के लिए छुएँ।</string>
+    <string name="slot_locked">खाना %1$d: %2$s, खोला गया</string>
+    <string name="slot_wrong">सही नहीं</string>
+    <string name="tile_label">टाइल %1$s</string>
+    <string name="rebus_drawing">चित्र: %1$s</string>
+    <string name="rebus_letter">अक्षर %1$s</string>
+    <string name="rebus_number">संख्या %1$d</string>
+    <string name="tool_undo">पूर्ववत करें</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">खाली करें</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">वह टाइल छुएँ जो फ़्रेंच में बताती है कि चित्र में क्या है।</string>
+    <string name="lesson_sounds">चित्रों को एक-एक करके फ़्रेंच में ज़ोर से पढ़ें: कौन-सा शब्द सुनाई देता है?</string>
+    <string name="lesson_fix">गलती हुई? भरे हुए खाने को छुएँ: उसकी टाइल नीचे लौट आती है।</string>
+    <string name="lesson_hint">अटक गए? बल्ब चित्रों को समझाता है, फिर जवाब देता है।</string>
+    <string name="hint_reveal">यह रहा यह टुकड़ा। आगे आपकी बारी!</string>
+    <string name="upcoming">स्तर %1$d: %2$s</string>
+    <string name="feature_letters">बोलने वाले अक्षर और अंक</string>
+    <string name="feature_proverbs">चित्रों में कहावतें</string>
+    <string name="feature_riddles">ग्रियो की पहेलियाँ</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">आपका खेल हर चाल के साथ सहेजा गया है।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">बढ़िया पढ़ा!</string>
+    <string name="win_title_1">मिल गया!</string>
+    <string name="win_title_2">क्या कान हैं!</string>
+    <string name="win_title_3">बुज़ुर्गों जैसी समझ!</string>
+    <string name="win_title_4">शाबाश, विद्वान!</string>
+    <string name="win_title_5">यही है!</string>
+    <string name="win_title_6">पहेली हल हो गई!</string>
+    <string name="win_title_7">ग्रियो के लायक!</string>
+    <string name="win_praise_3">न कोई गलती, न कोई संकेत: बेहतरीन।</string>
+    <string name="win_praise_2">एक भी संकेत नहीं: खूब खेले।</string>
+    <string name="win_praise_1">मिल गया, थोड़ी मदद से।</string>
+    <string name="win_meaning">इसका मतलब</string>
+    <string name="win_origin">यह कहाँ से आई</string>
+    <string name="win_chest_open">संदूक खुल गया! «%1$s» का एक पन्ना आपकी कॉपी में जुड़ गया।</string>
+    <string name="win_unlock">अगले स्तर पर: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">बस थोड़ा सा!</string>
+    <plurals name="lost_text">
+        <item quantity="one">%1$d टुकड़ा सही नहीं है: उसे काट दिया गया है।</item>
+        <item quantity="other">%1$d टुकड़े सही नहीं हैं: उन्हें काट दिया गया है।</item>
+    </plurals>
+    <string name="lost_retry">फिर कोशिश करें</string>
+    <string name="lost_undo">आखिरी टाइल पूर्ववत करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">चित्रों को फ़्रेंच में ज़ोर से पढ़ें: बिल्ली («chat») और बर्तन («pot») मिलकर «chapeau» यानी टोपी बनते हैं।</string>
+    <string name="how_2">खानों को क्रम से भरने के लिए टाइलें छुएँ। भरा हुआ खाना एक बार छूने से खाली हो जाता है।</string>
+    <string name="how_3">अक्षर और अंक भी फ़्रेंच में पढ़े जाते हैं: K + C = «cassé», 100 = «cent»।</string>
+    <string name="how_4">संकेत पहले चित्रों को समझाता है, फिर दोबारा माँगने पर टुकड़ा देता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न खरीदारी, न जानें, न इंतज़ार, न खाता। सब कुछ ऑफ़लाइन खेला जाता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">कहावतों की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d स्तर</string>
+    <string name="album_locked">स्तर %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">दुनिया पूरी</string>
+    <string name="album_stamp_todo">खोजना बाकी</string>
+    <string name="album_found">मिली हुई कहावतें</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और रास्ते से आगे %1$d स्तर जीता।</item>
+        <item quantity="other">और रास्ते से आगे %1$d स्तर जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

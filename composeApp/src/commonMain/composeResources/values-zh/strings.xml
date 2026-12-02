@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日谚语</string>
+    <string name="home_daily_done">今日谚语已找到</string>
+    <string name="home_daily_pitch">每天一句谚语，人人相同</string>
+    <string name="rebus_in_french">画谜要用法语读：请用法语大声念出图画。</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关有宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">音节集市</string>
+    <string name="world_1">字母工坊</string>
+    <string name="world_2">议事树</string>
+    <string name="world_3">长者小屋</string>
+    <string name="world_4">调皮的说书人</string>
+    <string name="world_5">大图书馆</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_daily">每日谚语</string>
+    <string name="game_beyond">路的尽头之外</string>
+    <string name="game_word">你听到了哪个法语词？</string>
+    <string name="game_proverb">补全这句法语谚语</string>
+    <string name="slot_empty">第 %1$d 格，空</string>
+    <string name="slot_filled">第 %1$d 格：%2$s。轻触可清空。</string>
+    <string name="slot_locked">第 %1$d 格：%2$s，已揭晓</string>
+    <string name="slot_wrong">不对</string>
+    <string name="tile_label">字块 %1$s</string>
+    <string name="rebus_drawing">图画：%1$s</string>
+    <string name="rebus_letter">字母 %1$s</string>
+    <string name="rebus_number">数字 %1$d</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">清空</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">轻触用法语说出图画内容的那个字块。</string>
+    <string name="lesson_sounds">用法语把图画一个接一个大声读出来：你听到了哪个词？</string>
+    <string name="lesson_fix">放错了？轻触已填的格子，字块会回到下方。</string>
+    <string name="lesson_hint">卡住了？灯泡会先解释图画，再给出答案。</string>
+    <string name="hint_reveal">这一块给你了。剩下的看你的！</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_letters">会说话的字母和数字</string>
+    <string name="feature_proverbs">图画谚语</string>
+    <string name="feature_riddles">说书人的谜语</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的游戏已逐步保存。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">读对了！</string>
+    <string name="win_title_1">找到了！</string>
+    <string name="win_title_2">好耳力！</string>
+    <string name="win_title_3">像长者一样睿智！</string>
+    <string name="win_title_4">好样的，学者！</string>
+    <string name="win_title_5">就是它！</string>
+    <string name="win_title_6">画谜解开了！</string>
+    <string name="win_title_7">不愧是说书人！</string>
+    <string name="win_praise_3">没有错误，也没用提示：完美。</string>
+    <string name="win_praise_2">一次提示都没用：漂亮。</string>
+    <string name="win_praise_1">找到了，借助了一点帮助。</string>
+    <string name="win_meaning">意思</string>
+    <string name="win_origin">出处</string>
+    <string name="win_chest_open">宝箱打开了！“%1$s”的一页加入了你的笔记本。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">差一点！</string>
+    <plurals name="lost_text">
+        <item quantity="other">有 %1$d 块不对：已用叉划掉。</item>
+    </plurals>
+    <string name="lost_retry">再试一次</string>
+    <string name="lost_undo">撤销最后一个字块</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">用法语大声读出图画：猫（“chat”）加罐子（“pot”）就是“chapeau”，帽子。</string>
+    <string name="how_2">轻触字块，按顺序填满格子。轻触已填的格子即可清空。</string>
+    <string name="how_3">字母和数字也要用法语读：K + C = “cassé”，100 = “cent”。</string>
+    <string name="how_4">提示先解释图画，再问一次就给出那一块。</string>
+    <string name="settings_fair">这里没有广告、没有购买、没有体力、不用等待、不用账号。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再次轻触即可全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">谚语笔记本</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">世界已完成</string>
+    <string name="album_stamp_todo">待发现</string>
+    <string name="album_found">已找到的谚语</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另外在路的尽头之外赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Пословица дня — с уровня %1$d</string>
+    <string name="home_daily_done">Пословица дня разгадана</string>
+    <string name="home_daily_pitch">Одна пословица в день, одна для всех</string>
+    <string name="rebus_in_french">Ребусы читаются по-французски: называйте рисунки вслух, по-французски.</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">Рынок слогов</string>
+    <string name="world_1">Мастерская букв</string>
+    <string name="world_2">Дерево бесед</string>
+    <string name="world_3">Хижина старейшин</string>
+    <string name="world_4">Хитрый гриот</string>
+    <string name="world_5">Большая библиотека</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_daily">Пословица дня</string>
+    <string name="game_beyond">За пределами пути</string>
+    <string name="game_word">Какое французское слово вы слышите?</string>
+    <string name="game_proverb">Допишите французскую пословицу</string>
+    <string name="slot_empty">Клетка %1$d, пусто</string>
+    <string name="slot_filled">Клетка %1$d: %2$s. Нажмите, чтобы очистить.</string>
+    <string name="slot_locked">Клетка %1$d: %2$s, открыта</string>
+    <string name="slot_wrong">неверно</string>
+    <string name="tile_label">Фишка %1$s</string>
+    <string name="rebus_drawing">Рисунок: %1$s</string>
+    <string name="rebus_letter">Буква %1$s</string>
+    <string name="rebus_number">Число %1$d</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Очистить</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">Нажмите на фишку, которая по-французски называет то, что на рисунке.</string>
+    <string name="lesson_sounds">Прочитайте рисунки вслух по-французски, один за другим: какое слово слышится?</string>
+    <string name="lesson_fix">Ошибка? Нажмите на заполненную клетку: фишка вернётся вниз.</string>
+    <string name="lesson_hint">Застряли? Лампочка объяснит рисунки, а потом подскажет ответ.</string>
+    <string name="hint_reveal">Вот этот кусочек. Дальше — сами!</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_letters">говорящие буквы и цифры</string>
+    <string name="feature_proverbs">пословицы в картинках</string>
+    <string name="feature_riddles">загадки гриота</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Игра сохранена, ход за ходом.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Верно прочитано!</string>
+    <string name="win_title_1">Разгадано!</string>
+    <string name="win_title_2">Вот это слух!</string>
+    <string name="win_title_3">Мудро, как старейшина!</string>
+    <string name="win_title_4">Браво, книжник!</string>
+    <string name="win_title_5">Точно!</string>
+    <string name="win_title_6">Ребус решён!</string>
+    <string name="win_title_7">Достойно гриота!</string>
+    <string name="win_praise_3">Без ошибок и подсказок: идеально.</string>
+    <string name="win_praise_2">Ни одной подсказки: отлично сыграно.</string>
+    <string name="win_praise_1">Разгадано, с небольшой помощью.</string>
+    <string name="win_meaning">Что это значит</string>
+    <string name="win_origin">Откуда это</string>
+    <string name="win_chest_open">Сундук открыт! Страница «%1$s» добавлена в ваш блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">Почти!</string>
+    <plurals name="lost_text">
+        <item quantity="one">%1$d кусочек неверен: он зачёркнут.</item>
+        <item quantity="few">%1$d кусочка неверны: они зачёркнуты.</item>
+        <item quantity="many">%1$d кусочков неверны: они зачёркнуты.</item>
+        <item quantity="other">%1$d кусочка неверны: они зачёркнуты.</item>
+    </plurals>
+    <string name="lost_retry">Ещё раз</string>
+    <string name="lost_undo">Отменить последнюю фишку</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуковые эффекты</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Читайте рисунки вслух по-французски: кошка («chat») и горшок («pot») дают «chapeau» — шляпа.</string>
+    <string name="how_2">Нажимайте на фишки, чтобы заполнить клетки по порядку. Заполненная клетка очищается одним нажатием.</string>
+    <string name="how_3">Буквы и цифры тоже читаются по-французски: K + C = «cassé», 100 = «cent».</string>
+    <string name="how_4">Подсказка сначала объясняет рисунки, а если попросить ещё раз — даёт кусочек ответа.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажмите ещё раз, чтобы стереть всё</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">Блокнот пословиц</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Мир пройден</string>
+    <string name="album_stamp_todo">Ещё впереди</string>
+    <string name="album_found">Найденные пословицы</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден за пределами пути.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено за пределами пути.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено за пределами пути.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено за пределами пути.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

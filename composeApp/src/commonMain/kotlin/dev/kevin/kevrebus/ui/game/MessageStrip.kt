@@ -39,6 +39,7 @@ import dev.kevin.kevrebus.resources.lesson_tap
 import dev.kevin.kevrebus.resources.upcoming
 import dev.kevin.kevrebus.ui.components.Mascot
 import dev.kevin.kevrebus.ui.components.Mood
+import dev.kevin.kevrebus.ui.text.hintText
 import dev.kevin.kevrebus.ui.text.label
 import dev.kevin.kevrebus.ui.theme.Dimens
 import dev.kevin.kevrebus.ui.theme.RebusColors
@@ -106,7 +107,7 @@ private fun messageFor(state: GameUiState): Message {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        hint is Hint.Explain -> Message(hint.text, Tone.ADVICE)
+        hint is Hint.Explain -> Message(hintText(hint), Tone.ADVICE)
         hint is Hint.Reveal -> Message(stringResource(Res.string.hint_reveal), Tone.ADVICE)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE)
         upcoming != null && upcoming.level - UPCOMING_NOTICE <= ((state.mode as? GameMode.Route)?.number ?: 0) ->

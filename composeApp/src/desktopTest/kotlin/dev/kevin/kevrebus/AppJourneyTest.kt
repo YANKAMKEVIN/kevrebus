@@ -35,6 +35,8 @@ import dev.kevin.kevrebus.domain.rules.Rules
 import dev.kevin.kevrebus.domain.usecase.TodayUseCase
 import dev.kevin.kevrebus.presentation.AppConfig
 import dev.kevin.kevrebus.presentation.home.HomeViewModel
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -61,13 +63,16 @@ import kotlin.time.Duration.Companion.minutes
  */
 @OptIn(ExperimentalTestApi::class)
 class AppJourneyTest {
+    /** La CI tourne en anglais : ce parcours se joue en français. */
+    private fun frenchStore() = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
+
     @BeforeTest
     fun start() {
         stopKoin()
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(frenchStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )

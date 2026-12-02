@@ -54,6 +54,8 @@ import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.components.ProgressPill
 import dev.kevin.kevrebus.ui.components.RebusIcons
 import dev.kevin.kevrebus.ui.game.drawSketch
+import dev.kevin.kevrebus.ui.text.meaningOf
+import dev.kevin.kevrebus.ui.text.originOf
 import dev.kevin.kevrebus.ui.text.worldName
 import dev.kevin.kevrebus.ui.theme.Dimens
 import dev.kevin.kevrebus.ui.theme.RebusColors
@@ -141,8 +143,8 @@ private fun World(card: WorldCard) {
 private fun Saying(rebus: Rebus) {
     Panel(Modifier.fillMaxWidth()) {
         Text("« ${rebus.answer} »", style = RebusTheme.type.bodyStrong)
-        Text(rebus.meaning, style = RebusTheme.type.body)
-        Text(rebus.origin, style = RebusTheme.type.caption)
+        Text(meaningOf(rebus), style = RebusTheme.type.body)
+        Text(originOf(rebus), style = RebusTheme.type.caption)
     }
 }
 

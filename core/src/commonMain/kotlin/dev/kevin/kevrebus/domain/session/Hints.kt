@@ -3,15 +3,28 @@ package dev.kevin.kevrebus.domain.session
 import dev.kevin.kevrebus.domain.model.Glyph
 import dev.kevin.kevrebus.domain.model.Rebus
 import dev.kevin.kevrebus.domain.model.RebusKind
-import dev.kevin.kevrebus.domain.rules.Phonetics
+
+/** Comment se lit un morceau caché : c'est ce que l'indice explique. */
+enum class Reading {
+    /** Un mot-rébus : on lit les dessins à voix haute et on garde le son, pas l'orthographe. */
+    SOUNDS,
+
+    /** Une devinette : dite vite, elle fait entendre le mot caché, écrit autrement. */
+    SAY_FAST,
+
+    /** Le mot caché est ce que montre le dessin. */
+    PICTURE,
+}
 
 /** Un indice : d'abord une explication des dessins d'un morceau, puis, si on redemande, sa réponse. */
 sealed interface Hint {
     val part: Int
 
+    /** Ce que montrent les dessins du morceau ([glyphs]) et comment les lire ([reading]) ; l'écran le rédige. */
     data class Explain(
         override val part: Int,
-        val text: String,
+        val glyphs: List<Glyph>,
+        val reading: Reading,
     ) : Hint
 
     data class Reveal(
@@ -19,28 +32,20 @@ sealed interface Hint {
     ) : Hint
 }
 
-/** Les phrases des indices : elles expliquent comment lire, sans donner la réponse. */
+/** L'explication d'un morceau : ses dessins et leur lecture, sans donner la réponse. */
 object HintText {
-    /** Ce que montre un dessin, une lettre ou un nombre. */
-    fun describe(glyph: Glyph): String =
-        when (glyph) {
-            is Glyph.Drawing -> glyph.picto.label
-            is Glyph.Letter -> "la lettre ${glyph.char} (« ${Phonetics.spoken(glyph)} »)"
-            is Glyph.Numeral -> "le nombre ${glyph.value} (« ${Phonetics.spoken(glyph)} »)"
+    fun reading(
+        rebus: Rebus,
+        part: Int,
+    ): Reading =
+        when {
+            rebus.kind == RebusKind.WORD -> Reading.SOUNDS
+            rebus.parts[part].sound.isNotEmpty() -> Reading.SAY_FAST
+            else -> Reading.PICTURE
         }
 
     fun explain(
         rebus: Rebus,
         part: Int,
-    ): String {
-        val p = rebus.parts[part]
-        val seen = p.glyphs.joinToString(" puis ") { describe(it) }.replaceFirstChar { it.uppercase() }
-        val how =
-            when {
-                rebus.kind == RebusKind.WORD -> "lis à voix haute et garde le son, pas l'orthographe."
-                p.sound.isNotEmpty() -> "dis-le vite, tu entends le mot caché, écrit autrement."
-                else -> "le mot caché, c'est ce que montre le dessin."
-            }
-        return "$seen : $how"
-    }
+    ): Hint.Explain = Hint.Explain(part, rebus.parts[part].glyphs, reading(rebus, part))
 }

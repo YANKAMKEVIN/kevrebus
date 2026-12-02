@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Proverb of the day from level %1$d</string>
+    <string name="home_daily_done">Proverb of the day found</string>
+    <string name="home_daily_pitch">One proverb a day, the same for everyone</string>
+    <string name="rebus_in_french">The rebuses are read in French: say the drawings aloud, in French.</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Mondes du chemin -->
+    <string name="world_0">The Syllable Market</string>
+    <string name="world_1">The Letter Workshop</string>
+    <string name="world_2">The Palaver Tree</string>
+    <string name="world_3">The Elders' Hut</string>
+    <string name="world_4">The Mischievous Griot</string>
+    <string name="world_5">The Great Library</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_daily">Proverb of the day</string>
+    <string name="game_beyond">Beyond the path</string>
+    <string name="game_word">What French word do you hear?</string>
+    <string name="game_proverb">Complete the French proverb</string>
+    <string name="slot_empty">Box %1$d, empty</string>
+    <string name="slot_filled">Box %1$d: %2$s. Tap to empty it.</string>
+    <string name="slot_locked">Box %1$d: %2$s, revealed</string>
+    <string name="slot_wrong">not right</string>
+    <string name="tile_label">Tile %1$s</string>
+    <string name="rebus_drawing">Drawing: %1$s</string>
+    <string name="rebus_letter">Letter %1$s</string>
+    <string name="rebus_number">Number %1$d</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Clear</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tap">Tap the tile that says, in French, what the drawing shows.</string>
+    <string name="lesson_sounds">Read the drawings aloud in French, one after the other: what word do you hear?</string>
+    <string name="lesson_fix">A mistake? Tap a full box: its tile goes back down.</string>
+    <string name="lesson_hint">Stuck? The bulb explains the drawings, then gives the answer.</string>
+    <string name="hint_reveal">Here's that piece. Your turn for the rest!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_letters">letters and numbers that talk</string>
+    <string name="feature_proverbs">proverbs in pictures</string>
+    <string name="feature_riddles">the griot's riddles</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, move by move.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Well read!</string>
+    <string name="win_title_1">Found it!</string>
+    <string name="win_title_2">What an ear!</string>
+    <string name="win_title_3">Wise as an elder!</string>
+    <string name="win_title_4">Bravo, scholar!</string>
+    <string name="win_title_5">That's it!</string>
+    <string name="win_title_6">Rebus solved!</string>
+    <string name="win_title_7">Worthy of a griot!</string>
+    <string name="win_praise_3">No mistakes, no hints: perfect.</string>
+    <string name="win_praise_2">Not a single hint: well played.</string>
+    <string name="win_praise_1">Found, with a little help.</string>
+    <string name="win_meaning">What it means</string>
+    <string name="win_origin">Where it comes from</string>
+    <string name="win_chest_open">Chest opened! A page of “%1$s” joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Erreur -->
+    <string name="lost_title">Almost!</string>
+    <plurals name="lost_text">
+        <item quantity="one">%1$d piece isn't right: it's crossed out.</item>
+        <item quantity="other">%1$d pieces aren't right: they're crossed out.</item>
+    </plurals>
+    <string name="lost_retry">Try again</string>
+    <string name="lost_undo">Undo the last tile</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibrations</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Read the drawings aloud in French: a cat (“chat”) and a pot (“pot”) make “chapeau”, a hat.</string>
+    <string name="how_2">Tap the tiles to fill the boxes in order. Tap a full box to empty it.</string>
+    <string name="how_3">Letters and numbers are read too, in French: K + C = “cassé”, 100 = “cent”.</string>
+    <string name="how_4">The hint first explains the drawings, then gives the piece if you ask again.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything plays offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet des proverbes -->
+    <string name="album_title">Proverb notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">World complete</string>
+    <string name="album_stamp_todo">To discover</string>
+    <string name="album_found">Proverbs found</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the path.</item>
+        <item quantity="other">And %1$d levels won beyond the path.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>
