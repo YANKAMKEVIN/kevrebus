@@ -228,4 +228,19 @@ class GameControllerTest {
             val c = controller(GameMode.Route(2), repo, Timing())
             assertIs<Overlay.Lost>(c.state.value.overlay)
         }
+
+    @Test
+    fun `la grille resolue reste a l'ecran un instant avant la fenetre de victoire`() =
+        runTest {
+            val c = controller(GameMode.Route(1), timing = Timing())
+            c.onEvent(GameEvent.TileTapped(c.state.value.pointAt!!))
+            runCurrent()
+            advanceTimeBy(c.scene.settleAt - currentTime + 1)
+            runCurrent()
+            // Animations finies : la grille résolue reste seule à l'écran un moment.
+            assertEquals(Overlay.None, c.state.value.overlay)
+            advanceTimeBy(Timing().solvedHoldMs)
+            runCurrent()
+            assertIs<Overlay.Won>(c.state.value.overlay)
+        }
 }
