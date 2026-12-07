@@ -5,6 +5,14 @@
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
+    <string name="home_play">Écrire</string>
+    <string name="label_subject">Matière</string>
+    <string name="label_name">Nom</string>
+    <string name="label_class">Classe</string>
+    <string name="grade_1">Assez bien</string>
+    <string name="grade_2">Bien</string>
+    <string name="grade_3">Très bien</string>
+    <string name="owl_name" translatable="false">Baba Hou</string>
     <string name="home_daily_locked">Proverbe du jour dès le niveau %1$d</string>
     <string name="home_daily_done">Proverbe du jour trouvé</string>
     <string name="home_daily_pitch">Un proverbe par jour, le même pour tous</string>

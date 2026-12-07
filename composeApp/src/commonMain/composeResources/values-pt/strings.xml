@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_play">Escrever</string>
+    <string name="label_subject">Matéria</string>
+    <string name="label_name">Nome</string>
+    <string name="label_class">Turma</string>
+    <string name="grade_1">Razoável</string>
+    <string name="grade_2">Bom</string>
+    <string name="grade_3">Muito bom</string>
     <string name="home_daily_locked">Provérbio do dia a partir do nível %1$d</string>
     <string name="home_daily_done">Provérbio do dia encontrado</string>
     <string name="home_daily_pitch">Um provérbio por dia, o mesmo para todos</string>

@@ -1,7 +1,5 @@
 package dev.kevin.kevrebus.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,18 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevrebus.domain.campaign.Lesson
 import dev.kevin.kevrebus.domain.model.RebusKind
 import dev.kevin.kevrebus.domain.session.Hint
@@ -37,23 +30,23 @@ import dev.kevin.kevrebus.resources.lesson_hint
 import dev.kevin.kevrebus.resources.lesson_sounds
 import dev.kevin.kevrebus.resources.lesson_tap
 import dev.kevin.kevrebus.resources.upcoming
+import dev.kevin.kevrebus.ui.cahier.Consigne
 import dev.kevin.kevrebus.ui.components.Mascot
 import dev.kevin.kevrebus.ui.components.Mood
 import dev.kevin.kevrebus.ui.text.hintText
 import dev.kevin.kevrebus.ui.text.label
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.RebusColors
-import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
+import dev.kevin.kit.ui.skin.NoticeTone
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
-    val border: Color,
+    val notice: NoticeTone,
     val mood: Mood,
 ) {
-    INFO(RebusColors.CreamLine, Mood.HAPPY),
-    ADVICE(RebusColors.Gold, Mood.THINK),
+    INFO(NoticeTone.INFO, Mood.HAPPY),
+    ADVICE(NoticeTone.ADVICE, Mood.THINK),
 }
 
 private class Message(
@@ -62,8 +55,9 @@ private class Message(
 )
 
 /**
- * Bandeau de Baba Hou, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (l'indice demandé, la leçon du niveau, la nouveauté qui approche, sinon la consigne). Toucher un
+ * La consigne de Baba Hou, de hauteur fixe, écrite à même la page (le hibou se tient dans la marge) :
+ * à l'encre violette pour la consigne, à l'encre rouge du maître pour un conseil. Une seule phrase à
+ * la fois, la plus utile sur le moment (l'indice demandé, la leçon du niveau, la nouveauté qui approche, sinon la consigne). Toucher un
  * indice le referme.
  */
 @Composable
@@ -74,29 +68,23 @@ fun MessageStrip(
 ) {
     val message = messageFor(state)
     Box(
-        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
+        modifier
+            .fillMaxWidth()
+            .height(Dimens.messageStrip)
+            .padding(start = Spacing.xs, end = Spacing.m, top = Spacing.xxs, bottom = Spacing.xxs),
         contentAlignment = Alignment.Center,
     ) {
         Row(
             Modifier
-                .clip(RoundedCornerShape(Dimens.cardRadius))
-                .background(RebusColors.Paper)
-                .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
+                .fillMaxWidth()
                 .then(if (state.hint != null) Modifier.clickable { onEvent(GameEvent.HintDismissed) } else Modifier)
-                .padding(horizontal = Spacing.s, vertical = Spacing.xxs)
                 .testTag("conseil")
                 .semantics { liveRegion = LiveRegionMode.Polite },
             horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Mascot(message.tone.mood, Modifier.size(Dimens.mascotTiny))
-            Text(
-                message.text,
-                style = RebusTheme.type.bodyStrong,
-                maxLines = MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+            Consigne(message.text, message.tone.notice, icon = null, modifier = Modifier.weight(1f), maxLines = MAX_LINES)
         }
     }
 }

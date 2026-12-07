@@ -47,7 +47,7 @@ import dev.kevin.kevrebus.resources.settings_version
 import dev.kevin.kevrebus.ui.components.AppButton
 import dev.kevin.kevrebus.ui.components.MenuScaffold
 import dev.kevin.kevrebus.ui.components.Panel
-import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.CahierColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 import dev.kevin.kit.ui.i18n.LanguageChoices
@@ -86,7 +86,7 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = RebusColors.Action, checkedThumbColor = RebusColors.White),
+                        colors = SwitchDefaults.colors(checkedTrackColor = CahierColors.Encre, checkedThumbColor = CahierColors.Fiche),
                     )
                 }
             }
@@ -96,7 +96,7 @@ fun SettingsScreenContent(
                     style = RebusTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), RebusTheme.type.bodyStrong, RebusColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), RebusTheme.type.bodyStrong, CahierColors.Encre)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = RebusTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -136,9 +136,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = RebusColors.Action,
-                activeTrackColor = RebusColors.Action,
-                inactiveTrackColor = RebusColors.CreamLine,
+                thumbColor = CahierColors.Encre,
+                activeTrackColor = CahierColors.Encre,
+                inactiveTrackColor = CahierColors.Seyes,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

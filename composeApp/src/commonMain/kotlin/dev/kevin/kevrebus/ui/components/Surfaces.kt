@@ -1,9 +1,6 @@
 package dev.kevin.kevrebus.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -12,61 +9,39 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
+import dev.kevin.kevrebus.ui.cahier.MARGIN
+import dev.kevin.kevrebus.ui.cahier.souligne
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
+import dev.kevin.kit.ui.skin.LocalGameSkin
 
-/** Fond de tous les écrans : crème clair qui fonce doucement vers le bas, contenu dans la zone sûre. */
+/** Fond de tous les écrans (la page du cahier), contenu dans la zone sûre. */
 @Composable
 fun ScreenBackground(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
-) {
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(RebusColors.Cream, RebusColors.CreamDeep)))
-            .safeDrawingPadding(),
-        content = content,
-    )
-}
+) = LocalGameSkin.current.Backdrop(modifier, content)
 
-/** Carte de papier : le support des textes hors du plateau. */
+/** Le support des textes hors du plateau (une fiche collée sur la page). */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
-) {
-    Column(
-        modifier
-            .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(RebusColors.Paper)
-            .border(Dimens.border, RebusColors.CreamLine, RoundedCornerShape(Dimens.cardRadius))
-            .padding(Spacing.l),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
-        content = content,
-    )
-}
+) = LocalGameSkin.current.Panel(modifier, content)
 
-/** Écran secondaire (réglages, carnet) : bouton retour, titre, contenu centré de largeur bornée. */
+/**
+ * Écran secondaire (réglages, carnet) : la case retour dans la marge, le titre souligné deux fois à la
+ * règle comme celui d'une leçon, puis le contenu de largeur bornée.
+ */
 @Composable
 fun MenuScaffold(
     title: String,
@@ -76,13 +51,30 @@ fun MenuScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ScreenBackground(Modifier.testTag(tag)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
-            Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
-                RoundIconButton(RebusIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = RebusTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+        Column(Modifier.fillMaxSize().padding(end = Spacing.l)) {
+            Row(
+                Modifier.fillMaxWidth().height(Dimens.topBar + Spacing.s).padding(top = Spacing.s),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(RebusIcons.Back, backLabel, onBack, Modifier.padding(horizontal = MARGIN_BUTTON).testTag("retour"))
+                Text(
+                    title,
+                    style = RebusTheme.type.title,
+                    maxLines = 1,
+                    modifier =
+                        Modifier
+                            .padding(start = Spacing.m)
+                            .semantics { heading() }
+                            .padding(bottom = Spacing.xs)
+                            .souligne(double = true),
+                )
             }
             Column(
-                Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
+                Modifier
+                    .padding(start = MARGIN + Spacing.m, top = Spacing.s)
+                    .widthIn(max = Dimens.contentMaxWidth)
+                    .fillMaxWidth()
+                    .align(Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m),
                 content = content,
             )
@@ -90,47 +82,14 @@ fun MenuScaffold(
     }
 }
 
-/** Rangée d'étoiles : [count] pleines sur [of]. La couleur n'est pas seule à parler : les vides sont creuses. */
-@Composable
-fun StarRow(
-    count: Int,
-    modifier: Modifier = Modifier,
-    of: Int = MAX_STARS,
-    size: Dp = Dimens.star,
-) {
-    Row(modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-        repeat(of) { i ->
-            Icon(
-                RebusIcons.Star,
-                contentDescription = null,
-                tint = if (i < count) RebusColors.Gold else RebusColors.InkFaint,
-                modifier = Modifier.size(size),
-            )
-        }
-    }
-}
-
-/** Jauge de progression en pilule (vers le prochain coffre). */
+/** Jauge de progression (vers le prochain coffre), dessinée par l'habillage. */
 @Composable
 fun ProgressPill(
     fraction: Float,
     modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier
-            .height(Dimens.progressBar)
-            .clip(CircleShape)
-            .background(RebusColors.CreamLine),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
-                .height(Dimens.progressBar)
-                .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(RebusColors.Gold, RebusColors.GoldDeep))),
-        )
-    }
-}
+) = LocalGameSkin.current.Gauge(fraction, modifier)
 
 const val MAX_STARS = 3
-private const val MIN_FILL = 0.04f
+
+/** La case retour tient dans la marge rouge : 48 dp, à peine décalée vers la page. */
+private val MARGIN_BUTTON = Spacing.xxs

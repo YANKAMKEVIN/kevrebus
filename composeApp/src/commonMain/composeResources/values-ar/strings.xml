@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">استئناف المستوى %1$d</string>
+    <string name="home_play">اكتب</string>
+    <string name="label_subject">المادة</string>
+    <string name="label_name">الاسم</string>
+    <string name="label_class">الصف</string>
+    <string name="grade_1">مقبول</string>
+    <string name="grade_2">جيد</string>
+    <string name="grade_3">جيد جدًا</string>
     <string name="home_daily_locked">مثل اليوم بدءًا من المستوى %1$d</string>
     <string name="home_daily_done">تم العثور على مثل اليوم</string>
     <string name="home_daily_pitch">مثل واحد كل يوم، هو نفسه للجميع</string>

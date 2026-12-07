@@ -28,6 +28,18 @@ niveau 120, le chemin continue sans fin avec une autre donne. Un coffre toutes l
 (une page du carnet des proverbes), des nouveautés annoncées à l'avance, et un proverbe du jour, le
 même pour tous, qui fait grandir une série.
 
+## L'identité : « Cahier d'écolier »
+
+L'interface est un cahier d'écolier : page à réglure Seyès et marge rouge, encre violette du
+stylo-plume, rouge de la correction (#F8F6EE, #5B3FA0, #C7372F, #8DB7E0). Le titre est écrit sur
+l'étiquette de la couverture (« Matière, Nom, Classe »), en Schoolbell ; les intitulés sont soulignés à
+la règle ; les boutons sont des étiquettes de cahier aux coins creusés, les icônes des cases ; la
+consigne est écrite sur la page ; gomme, crayon et éponge remplacent les ronds d'outils ; les étoiles
+sont des tampons rouges, suivis de la mention du maître (« Bien », « Très bien »). Le bouton principal
+dit « Écrire », et la plume, au repos, écrit encore (le mouvement s'arrête quand le système demande
+moins d'animations). L'habillage est dans `ui/cahier/` et se branche sur le gabarit commun par
+`GameSkin` (`kit/ui/skin`) ; les contrastes sont vérifiés par `CahierPaletteTest` (moteur).
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -71,11 +83,23 @@ iPhone. Les contrôles d'ergonomie sont automatisés : un seul écran avant de j
 moins de dix secondes, bouton principal sous le pouce, cibles d'au moins 44 dp, contraste des textes,
 simulation des daltonismes.
 
+Captures d'écran sans téléphone : `ScreenCapturesTest` (bureau) rend l'accueil, le carnet, les
+réglages, un niveau, la pause, l'indice, l'échec et la victoire en téléphone debout (390 × 844 dp,
+densité 2), couché et sur ordinateur, dans `composeApp/build/reports/captures`. Quand seuls les journaux
+de la CI sont lisibles, lancer le travail « Captures dans le journal » (CI lancée à la main avec
+`captures` = vrai ; les autres travaux ne partent pas), puis reconstruire les images :
+
+```bash
+gh api -X POST repos/yankamkevin/kevrebus/actions/workflows/ci.yml/dispatches -f ref=<branche> -F 'inputs[captures]=true'
+gh api repos/yankamkevin/kevrebus/actions/jobs/<id>/logs > journal.txt
+python3 outils/captures-du-journal.py journal.txt captures/
+```
+
 La version est dans le fichier `VERSION`. Pour signer l'APK avec la clé de Kevin, ajouter les secrets
 `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` au dépôt ; sans eux, l'APK est signé avec une
 clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône, hibou et pictogrammes créés
+Police Schoolbell (Apache 2.0, `composeApp/licences/`) et Nunito (SIL Open Font License). Sons, musique, icône, hibou et pictogrammes créés
 pour le jeu, par synthèse et dessin en code.

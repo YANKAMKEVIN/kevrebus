@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
+    <string name="home_play">लिखो</string>
+    <string name="label_subject">विषय</string>
+    <string name="label_name">नाम</string>
+    <string name="label_class">कक्षा</string>
+    <string name="grade_1">ठीक</string>
+    <string name="grade_2">अच्छा</string>
+    <string name="grade_3">बहुत अच्छा</string>
     <string name="home_daily_locked">आज की कहावत स्तर %1$d से</string>
     <string name="home_daily_done">आज की कहावत मिल गई</string>
     <string name="home_daily_pitch">रोज़ एक कहावत, सबके लिए एक जैसी</string>

@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">Resume level %1$d</string>
+    <string name="home_play">Write</string>
+    <string name="label_subject">Subject</string>
+    <string name="label_name">Name</string>
+    <string name="label_class">Class</string>
+    <string name="grade_1">Fair</string>
+    <string name="grade_2">Good</string>
+    <string name="grade_3">Very good</string>
     <string name="home_daily_locked">Proverb of the day from level %1$d</string>
     <string name="home_daily_done">Proverb of the day found</string>
     <string name="home_daily_pitch">One proverb a day, the same for everyone</string>

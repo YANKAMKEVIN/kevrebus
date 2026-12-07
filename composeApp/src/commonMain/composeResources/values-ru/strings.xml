@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_play">Писать</string>
+    <string name="label_subject">Предмет</string>
+    <string name="label_name">Имя</string>
+    <string name="label_class">Класс</string>
+    <string name="grade_1">Неплохо</string>
+    <string name="grade_2">Хорошо</string>
+    <string name="grade_3">Отлично</string>
     <string name="home_daily_locked">Пословица дня — с уровня %1$d</string>
     <string name="home_daily_done">Пословица дня разгадана</string>
     <string name="home_daily_pitch">Одна пословица в день, одна для всех</string>

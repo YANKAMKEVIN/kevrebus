@@ -46,8 +46,8 @@ import dev.kevin.kevrebus.scene.BoardScene
 import dev.kevin.kevrebus.scene.Rect
 import dev.kevin.kevrebus.ui.components.LocalAnimated
 import dev.kevin.kevrebus.ui.components.RebusIcons
+import dev.kevin.kevrebus.ui.theme.CahierColors
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
@@ -119,7 +119,7 @@ fun BoardView(
             Icon(
                 RebusIcons.Hand,
                 contentDescription = null,
-                tint = RebusColors.Ink,
+                tint = CahierColors.Encre,
                 modifier =
                     Modifier
                         .offset { IntOffset((r.cx - hand * HAND_TIP_X).roundToInt(), (r.cy - hand * HAND_TIP_Y).roundToInt()) }

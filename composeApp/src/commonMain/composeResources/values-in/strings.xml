@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_play">Tulis</string>
+    <string name="label_subject">Pelajaran</string>
+    <string name="label_name">Nama</string>
+    <string name="label_class">Kelas</string>
+    <string name="grade_1">Cukup</string>
+    <string name="grade_2">Baik</string>
+    <string name="grade_3">Baik sekali</string>
     <string name="home_daily_locked">Peribahasa hari ini mulai level %1$d</string>
     <string name="home_daily_done">Peribahasa hari ini sudah ditemukan</string>
     <string name="home_daily_pitch">Satu peribahasa sehari, sama untuk semua</string>
