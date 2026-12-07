@@ -17,7 +17,7 @@ import dev.kevin.kevrebus.domain.model.Glyph
 import dev.kevin.kevrebus.scene.BoardGeometry
 import dev.kevin.kevrebus.scene.BoardScene
 import dev.kevin.kevrebus.scene.Rect
-import dev.kevin.kevrebus.ui.theme.RebusColors
+import dev.kevin.kevrebus.ui.theme.CahierColors
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -49,8 +49,8 @@ fun DrawScope.drawBoard(
     // Les pastilles passent par-dessus les tuiles posées.
     g.slots.forEachIndexed { s, r ->
         val part = game.slots[s].part
-        if (part in game.wrong) badge(r, g.density, RebusColors.Danger, cross = true)
-        if (part in game.locked) badge(r, g.density, RebusColors.Reveal, cross = false)
+        if (part in game.wrong) badge(r, g.density, CahierColors.Rouge, cross = true)
+        if (part in game.locked) badge(r, g.density, CahierColors.Vert, cross = false)
     }
 }
 
@@ -72,7 +72,7 @@ private fun DrawScope.drawRebus(
     g.texts.forEach { cell ->
         val plus = cell.part < 0
         val size = if (plus) g.glyphSize * PLUS_FONT else g.slotFont
-        write(cell.text, cell.rect, size, text, if (plus) RebusColors.InkSoft else RebusColors.Ink)
+        write(cell.text, cell.rect, size, text, if (plus) CahierColors.EncreClaire else CahierColors.Encre)
     }
 }
 
@@ -122,7 +122,7 @@ private fun DrawScope.drawTiles(
 private fun Rect.shaken(shake: Float): Rect =
     if (shake < 0f) this else copy(x = x + sin(shake * SHAKE_TURNS * PI.toFloat()) * (1f - shake) * h * SHAKE_AMOUNT)
 
-/** Carte de papier sous un dessin, auréolée d'or quand l'indice en parle. */
+/** Vignette collée sous un dessin (bord bleu, ombre en aplat), surlignée en jaune quand l'indice en parle. */
 private fun DrawScope.card(
     r: Rect,
     unit: Float,
@@ -130,13 +130,14 @@ private fun DrawScope.card(
 ) {
     val radius = CornerRadius(r.w * CARD_RADIUS)
     if (glow > 0f) {
-        drawRoundRect(RebusColors.Gold.copy(alpha = GLOW_ALPHA * glow), r.offset(-HALO * unit), r.size(2 * HALO * unit), radius)
+        drawRoundRect(CahierColors.Surligneur.copy(alpha = GLOW_ALPHA * glow), r.offset(-HALO * unit), r.size(2 * HALO * unit), radius)
     }
-    drawRoundRect(RebusColors.Paper, r.offset(), r.size(), radius)
-    drawRoundRect(RebusColors.CreamLine, r.offset(), r.size(), radius, style = Stroke(BORDER * unit))
+    drawRoundRect(CahierColors.Ombre, Offset(r.x + LIP * unit, r.y + LIP * unit), r.size(), radius)
+    drawRoundRect(CahierColors.Fiche, r.offset(), r.size(), radius)
+    drawRoundRect(CahierColors.Seyes, r.offset(), r.size(), radius, style = Stroke(BORDER * unit))
 }
 
-/** Une case vide : papier clair bordé de pointillés, auréolée d'or quand l'indice en parle. */
+/** Une case à remplir : papier blanc bordé de pointillés à l'encre, surlignée quand l'indice en parle. */
 private fun DrawScope.slot(
     r: Rect,
     unit: Float,
@@ -144,11 +145,11 @@ private fun DrawScope.slot(
 ) {
     val radius = CornerRadius(r.h * TILE_RADIUS)
     if (glow > 0f) {
-        drawRoundRect(RebusColors.Gold.copy(alpha = GLOW_ALPHA * glow), r.offset(-HALO * unit), r.size(2 * HALO * unit), radius)
+        drawRoundRect(CahierColors.Surligneur.copy(alpha = GLOW_ALPHA * glow), r.offset(-HALO * unit), r.size(2 * HALO * unit), radius)
     }
-    drawRoundRect(RebusColors.Slot, r.offset(), r.size(), radius)
+    drawRoundRect(CahierColors.Fiche, r.offset(), r.size(), radius)
     val dash = PathEffect.dashPathEffect(floatArrayOf(DASH * unit, DASH * unit))
-    drawRoundRect(RebusColors.SlotLine, r.offset(), r.size(), radius, style = Stroke(BORDER * unit, pathEffect = dash))
+    drawRoundRect(CahierColors.EncreClaire, r.offset(), r.size(), radius, style = Stroke(BORDER * unit, pathEffect = dash))
 }
 
 /** Pastille au coin d'une case : une croix (faux) ou un point (révélé). Le signe double la couleur. */
@@ -160,14 +161,14 @@ private fun DrawScope.badge(
 ) {
     val c = Offset(r.x + r.w - BADGE_INSET * unit, r.y + BADGE_INSET * unit)
     val size = BADGE * unit
-    drawCircle(RebusColors.White, size + BORDER * unit, c)
+    drawCircle(CahierColors.Blanc, size + BORDER * unit, c)
     drawCircle(color, size, c)
     val a = size * MARK
     if (cross) {
-        drawLine(RebusColors.White, c + Offset(-a, -a), c + Offset(a, a), BORDER * unit, StrokeCap.Round)
-        drawLine(RebusColors.White, c + Offset(-a, a), c + Offset(a, -a), BORDER * unit, StrokeCap.Round)
+        drawLine(CahierColors.Blanc, c + Offset(-a, -a), c + Offset(a, a), BORDER * unit, StrokeCap.Round)
+        drawLine(CahierColors.Blanc, c + Offset(-a, a), c + Offset(a, -a), BORDER * unit, StrokeCap.Round)
     } else {
-        drawCircle(RebusColors.White, a * STAR_DOT, c)
+        drawCircle(CahierColors.Blanc, a * STAR_DOT, c)
     }
 }
 
@@ -176,11 +177,11 @@ private fun DrawScope.ghost(
     r: Rect,
     unit: Float,
 ) {
-    drawRoundRect(RebusColors.CreamDeep, r.offset(), r.size(), CornerRadius(r.h * TILE_RADIUS))
-    drawRoundRect(RebusColors.CreamLine, r.offset(), r.size(), CornerRadius(r.h * TILE_RADIUS), style = Stroke(BORDER * unit / 2))
+    drawRoundRect(CahierColors.Seyes.copy(alpha = GHOST_ALPHA), r.offset(), r.size(), CornerRadius(r.h * TILE_RADIUS))
+    drawRoundRect(CahierColors.Seyes, r.offset(), r.size(), CornerRadius(r.h * TILE_RADIUS), style = Stroke(BORDER * unit / 2))
 }
 
-/** Une tuile : papier épais avec sa tranche, et son texte. */
+/** Une tuile : une étiquette blanche bordée d'encre violette, sur sa tranche bleue, et son mot à la plume. */
 @Suppress("LongParameterList")
 private fun DrawScope.tile(
     r: Rect,
@@ -192,10 +193,10 @@ private fun DrawScope.tile(
 ) {
     val radius = CornerRadius(r.h * TILE_RADIUS)
     val lip = LIP * unit
-    drawRoundRect(RebusColors.Shadow, Offset(r.x, r.y + lip * 2), r.size(), radius)
-    drawRoundRect(RebusColors.TileLip, Offset(r.x, r.y + lip), r.size(), radius)
-    drawRoundRect(RebusColors.Paper, r.offset(), r.size(), radius)
-    drawRoundRect(if (sparkle) RebusColors.Reveal else RebusColors.CreamLine, r.offset(), r.size(), radius, style = Stroke(BORDER * unit))
+    drawRoundRect(CahierColors.Ombre, Offset(r.x, r.y + lip * 2), r.size(), radius)
+    drawRoundRect(CahierColors.Seyes, Offset(r.x, r.y + lip), r.size(), radius)
+    drawRoundRect(CahierColors.Fiche, r.offset(), r.size(), radius)
+    drawRoundRect(if (sparkle) CahierColors.Vert else CahierColors.Encre, r.offset(), r.size(), radius, style = Stroke(BORDER * unit))
     write(label, r, font, text)
 }
 
@@ -205,7 +206,7 @@ private fun DrawScope.write(
     r: Rect,
     sizePx: Float,
     text: BoardText,
-    color: Color = RebusColors.Ink,
+    color: Color = CahierColors.Encre,
 ) {
     var size = sizePx
     var layout = text.measurer.measure(label, text.style.copy(color = color, fontSize = with(text.density) { size.toSp() }))
@@ -225,8 +226,8 @@ private fun Rect.grown(k: Float): Rect = Rect(x - w * k / 2, y - h * k / 2, w * 
 
 private const val GLYPH_FONT = 0.5f
 private const val PLUS_FONT = 0.4f
-private const val CARD_RADIUS = 0.16f
-private const val TILE_RADIUS = 0.24f
+private const val CARD_RADIUS = 0.05f
+private const val TILE_RADIUS = 0.12f
 private const val HALO = 5f
 private const val GLOW_ALPHA = 0.55f
 private const val BORDER = 2f
@@ -241,3 +242,4 @@ private const val SHAKE_AMOUNT = 0.18f
 private const val WAVE_GROW = 0.14f
 private const val TEXT_ROOM = 0.88f
 private const val SPARKLE_END = 0.999f
+private const val GHOST_ALPHA = 0.25f

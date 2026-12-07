@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_play">动笔</string>
+    <string name="label_subject">科目</string>
+    <string name="label_name">姓名</string>
+    <string name="label_class">班级</string>
+    <string name="grade_1">及格</string>
+    <string name="grade_2">良好</string>
+    <string name="grade_3">优秀</string>
     <string name="home_daily_locked">第 %1$d 关起开放每日谚语</string>
     <string name="home_daily_done">今日谚语已找到</string>
     <string name="home_daily_pitch">每天一句谚语，人人相同</string>

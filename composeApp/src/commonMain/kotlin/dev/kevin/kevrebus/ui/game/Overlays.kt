@@ -33,24 +33,25 @@ import dev.kevin.kevrebus.resources.pause_restart
 import dev.kevin.kevrebus.resources.pause_resume
 import dev.kevin.kevrebus.resources.pause_saved
 import dev.kevin.kevrebus.resources.pause_title
+import dev.kevin.kevrebus.ui.cahier.souligne
 import dev.kevin.kevrebus.ui.components.AppButton
 import dev.kevin.kevrebus.ui.components.ButtonStyle
 import dev.kevin.kevrebus.ui.components.Mascot
 import dev.kevin.kevrebus.ui.components.Mood
 import dev.kevin.kevrebus.ui.components.Panel
+import dev.kevin.kevrebus.ui.theme.CahierColors
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
+/** Voile violet nuit qui arrête les touchers : le plateau reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
     onDismiss: (() -> Unit)? = null,
-    color: Color = RebusColors.Scrim,
+    color: Color = CahierColors.Voile,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
@@ -77,7 +78,7 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
                 stringResource(Res.string.pause_title),
                 style = RebusTheme.type.title,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().semantics { heading() },
+                modifier = Modifier.align(Alignment.CenterHorizontally).titre(double = true),
             )
             Text(
                 stringResource(Res.string.pause_saved),
@@ -108,7 +109,8 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Réponse fausse : court, expliqué, sans punition. Le voile reste léger pour qu'on voie les morceaux
+ * Réponse fausse : l'appréciation du maître à l'encre rouge, courte, expliquée, sans punition.
+ * Le voile reste léger pour qu'on voie les morceaux
  * barrés d'une croix ; « Réessayer » vide seulement ces morceaux, on garde le reste.
  */
 @Composable
@@ -117,7 +119,7 @@ fun LostOverlay(
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    Scrim(Modifier.testTag("echec"), color = RebusColors.Scrim.copy(alpha = LIGHT_SCRIM)) {
+    Scrim(Modifier.testTag("echec"), color = CahierColors.Voile.copy(alpha = LIGHT_SCRIM)) {
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -127,11 +129,12 @@ fun LostOverlay(
         ) {
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
+                // L'appréciation du maître, à l'encre rouge : courte, jamais punitive.
                 Text(
                     stringResource(Res.string.lost_title),
-                    style = RebusTheme.type.title,
+                    style = RebusTheme.type.title.copy(color = CahierColors.Rouge),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().semantics { heading() },
+                    modifier = Modifier.align(Alignment.CenterHorizontally).titre(double = false),
                 )
                 Text(
                     pluralStringResource(Res.plurals.lost_text, overlay.parts.size, overlay.parts.size),
@@ -160,5 +163,8 @@ fun LostOverlay(
         }
     }
 }
+
+/** Un titre de fenêtre : un intitulé pour le lecteur d'écran, souligné à la règle. */
+private fun Modifier.titre(double: Boolean): Modifier = semantics { heading() }.padding(bottom = Spacing.xs).souligne(double = double)
 
 private const val LIGHT_SCRIM = 0.3f

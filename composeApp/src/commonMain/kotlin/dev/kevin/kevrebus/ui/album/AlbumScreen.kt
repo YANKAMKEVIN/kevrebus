@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -28,6 +27,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevrebus.art.Farm
 import dev.kevin.kevrebus.art.Land
@@ -49,6 +49,7 @@ import dev.kevin.kevrebus.resources.album_stamp_todo
 import dev.kevin.kevrebus.resources.album_title
 import dev.kevin.kevrebus.resources.back
 import dev.kevin.kevrebus.resources.stars
+import dev.kevin.kevrebus.ui.cahier.EtiquetteShape
 import dev.kevin.kevrebus.ui.components.MenuScaffold
 import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.components.ProgressPill
@@ -57,8 +58,8 @@ import dev.kevin.kevrebus.ui.game.drawSketch
 import dev.kevin.kevrebus.ui.text.meaningOf
 import dev.kevin.kevrebus.ui.text.originOf
 import dev.kevin.kevrebus.ui.text.worldName
+import dev.kevin.kevrebus.ui.theme.CahierColors
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
@@ -109,13 +110,13 @@ fun AlbumScreenContent(
 @Composable
 private fun World(card: WorldCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
+    val shape = EtiquetteShape(Spacing.m)
     Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) RebusColors.Paper else RebusColors.CreamDeep)
-            .border(Dimens.border, if (card.current) RebusColors.Action else RebusColors.CreamLine, shape)
+            .background(if (reached) CahierColors.Fiche else CahierColors.Papier)
+            .border(if (card.current) Dimens.border else HAIR, if (card.current) CahierColors.Encre else CahierColors.Seyes, shape)
             .padding(Spacing.m)
             .testTag("monde-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
@@ -148,7 +149,7 @@ private fun Saying(rebus: Rebus) {
     }
 }
 
-/** L'emblème du monde, tamponné une fois le monde fini, en creux sinon. */
+/** L'emblème du monde, tamponné à l'encre rouge une fois le monde fini, un cadenas sinon. */
 @Composable
 private fun Emblem(card: WorldCard) {
     val label = stringResource(if (card.done) Res.string.album_stamp_done else Res.string.album_stamp_todo)
@@ -157,12 +158,13 @@ private fun Emblem(card: WorldCard) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(RebusColors.GoldDeep, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(CahierColors.Rouge, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(CahierColors.Rouge, r * INNER_RING, c, style = Stroke(r * RING / 2))
                 val side = r * INNER * 2 * PICTO_SHARE
                 drawSketch(EMBLEMS[card.index % EMBLEMS.size].art, Offset(c.x - side / 2, c.y - side / 2), side)
             }
         } else {
-            Icon(RebusIcons.Lock, contentDescription = null, tint = RebusColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(RebusIcons.Lock, contentDescription = null, tint = CahierColors.EncreClaire, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
@@ -174,4 +176,6 @@ private const val STAMP_TILT = -12f
 private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
+private const val INNER_RING = 0.74f
+private val HAIR = 1.dp
 private const val PICTO_SHARE = 0.75f

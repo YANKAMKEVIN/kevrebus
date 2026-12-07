@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">Retomar el nivel %1$d</string>
+    <string name="home_play">Escribir</string>
+    <string name="label_subject">Asignatura</string>
+    <string name="label_name">Nombre</string>
+    <string name="label_class">Clase</string>
+    <string name="grade_1">Suficiente</string>
+    <string name="grade_2">Bien</string>
+    <string name="grade_3">Muy bien</string>
     <string name="home_daily_locked">Refrán del día desde el nivel %1$d</string>
     <string name="home_daily_done">Refrán del día encontrado</string>
     <string name="home_daily_pitch">Un refrán al día, el mismo para todos</string>

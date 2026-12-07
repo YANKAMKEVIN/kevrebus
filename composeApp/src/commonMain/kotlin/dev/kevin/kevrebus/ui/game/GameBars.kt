@@ -10,11 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -34,24 +31,28 @@ import dev.kevin.kevrebus.resources.game_pause
 import dev.kevin.kevrebus.resources.tool_hint
 import dev.kevin.kevrebus.resources.tool_restart
 import dev.kevin.kevrebus.resources.tool_undo
+import dev.kevin.kevrebus.ui.cahier.Outil
+import dev.kevin.kevrebus.ui.cahier.OutilTrousse
+import dev.kevin.kevrebus.ui.cahier.souligne
+import dev.kevin.kevrebus.ui.components.IconButton
+import dev.kevin.kevrebus.ui.components.LocalUiFeedback
 import dev.kevin.kevrebus.ui.components.RebusIcons
-import dev.kevin.kevrebus.ui.components.RoundIconButton
 import dev.kevin.kevrebus.ui.components.pulse
 import dev.kevin.kevrebus.ui.text.worldName
+import dev.kevin.kevrebus.ui.theme.CahierColors
 import dev.kevin.kevrebus.ui.theme.Dimens
-import dev.kevin.kevrebus.ui.theme.RebusColors
 import dev.kevin.kevrebus.ui.theme.RebusTheme
 import dev.kevin.kevrebus.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau et monde au centre, étoiles possibles à droite. */
+/** Barre du haut : la case pause dans la marge, le niveau souligné à la règle et le monde au centre. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
-        RoundIconButton(
+        IconButton(
             RebusIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
@@ -63,7 +64,7 @@ fun GameTopBar(
                     Text(
                         stringResource(Res.string.game_level, mode.number),
                         style = RebusTheme.type.heading,
-                        modifier = Modifier.semantics { heading() },
+                        modifier = Modifier.semantics { heading() }.souligne(),
                     )
                     Text(
                         if (mode.number > Campaign.LEVELS) {
@@ -78,14 +79,17 @@ fun GameTopBar(
                     Text(
                         stringResource(Res.string.game_daily),
                         style = RebusTheme.type.heading,
-                        modifier = Modifier.semantics { heading() },
+                        modifier = Modifier.semantics { heading() }.souligne(),
                     )
             }
         }
     }
 }
 
-/** Les trois outils : annuler la dernière tuile, l'indice (il coûte une étoile), vider les cases. */
+/**
+ * Les trois outils, sortis de la trousse : la gomme annule la dernière tuile, le crayon donne l'indice (il
+ * coûte une étoile), l'éponge vide les cases.
+ */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -98,20 +102,20 @@ fun GameToolBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            RebusIcons.Undo,
+            Outil.GOMME,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo && playing,
         ) { onEvent(GameEvent.UndoClicked) }
         Tool(
-            RebusIcons.Hint,
+            Outil.CRAYON,
             stringResource(Res.string.tool_hint),
             "indice",
             enabled = playing,
             urgent = playing && state.lesson == Lesson.HINT && state.hint == null,
         ) { onEvent(GameEvent.HintClicked) }
         Tool(
-            RebusIcons.Restart,
+            Outil.EPONGE,
             stringResource(Res.string.tool_restart),
             "recommencer",
             enabled =
@@ -122,41 +126,48 @@ fun GameToolBar(
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (leçon de l'indice). */
+/** Un outil : l'objet de la trousse et son nom dessous. [urgent] le fait gigoter (leçon de l'indice). */
 @Composable
 private fun Tool(
-    icon: ImageVector,
+    outil: Outil,
     label: String,
     tag: String,
     enabled: Boolean,
     urgent: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val beat by pulse(urgent)
+    val feedback = LocalUiFeedback.current
+    val beat = pulse(urgent)
     Column(
         Modifier.widthIn(min = Dimens.toolWidth),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        RoundIconButton(
-            icon = icon,
-            contentDescription = label,
-            onClick = onClick,
+        OutilTrousse(
+            outil = outil,
+            label = label,
             enabled = enabled,
-            size = Dimens.toolButton,
-            background = if (urgent) RebusColors.Gold else RebusColors.Paper,
-            modifier =
-                Modifier.testTag(tag).graphicsLayer {
-                    scaleX = 1f + beat * URGENT_GROW
-                    scaleY = 1f + beat * URGENT_GROW
-                },
+            wiggle = beat,
+            onClick = {
+                feedback()
+                onClick()
+            },
+            modifier = Modifier.testTag(tag),
         )
         Text(
             label,
-            style = RebusTheme.type.label.copy(color = if (enabled) RebusColors.Ink else RebusColors.InkSoft),
-            modifier = Modifier.clearAndSetSemantics {},
+            style = RebusTheme.type.label.copy(color = toolInk(enabled, urgent)),
+            modifier = Modifier.clearAndSetSemantics {}.then(if (urgent) Modifier.souligne() else Modifier),
         )
     }
 }
 
-private const val URGENT_GROW = 0.12f
+/** Le nom d'un outil : rouge quand la leçon le désigne, violet s'il sert, pâli sinon. */
+private fun toolInk(
+    enabled: Boolean,
+    urgent: Boolean,
+) = when {
+    urgent -> CahierColors.Rouge
+    enabled -> CahierColors.Encre
+    else -> CahierColors.EncreClaire
+}

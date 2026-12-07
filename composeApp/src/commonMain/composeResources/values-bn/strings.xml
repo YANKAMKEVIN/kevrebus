@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">স্তর %1$d আবার শুরু করুন</string>
+    <string name="home_play">লেখো</string>
+    <string name="label_subject">বিষয়</string>
+    <string name="label_name">নাম</string>
+    <string name="label_class">শ্রেণি</string>
+    <string name="grade_1">মোটামুটি</string>
+    <string name="grade_2">ভালো</string>
+    <string name="grade_3">খুব ভালো</string>
     <string name="home_daily_locked">আজকের প্রবাদ স্তর %1$d থেকে</string>
     <string name="home_daily_done">আজকের প্রবাদ পাওয়া গেছে</string>
     <string name="home_daily_pitch">দিনে একটি প্রবাদ, সবার জন্য একই</string>

@@ -4,6 +4,13 @@
 
     <!-- Accueil -->
     <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_play">لکھو</string>
+    <string name="label_subject">مضمون</string>
+    <string name="label_name">نام</string>
+    <string name="label_class">جماعت</string>
+    <string name="grade_1">ٹھیک</string>
+    <string name="grade_2">اچھا</string>
+    <string name="grade_3">بہت اچھا</string>
     <string name="home_daily_locked">آج کی کہاوت لیول %1$d سے</string>
     <string name="home_daily_done">آج کی کہاوت مل گئی</string>
     <string name="home_daily_pitch">روز ایک کہاوت، سب کے لیے ایک جیسی</string>
