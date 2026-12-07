@@ -54,7 +54,7 @@ fun OutilTrousse(
     val lift by animateFloatAsState(if (pressed) 1f else 0f)
     Box(
         modifier
-            .size(SIZE)
+            .size(TOOL_SIZE)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label }
             .graphicsLayer {
@@ -193,7 +193,7 @@ private val HOLES =
     )
 
 /** La place d'un outil : 64 x 48 dp, au-dessus du minimum tactile. */
-val SIZE = DpSize(64.dp, 48.dp)
+private val TOOL_SIZE = DpSize(64.dp, 48.dp)
 private val INK = 1.5.dp
 private val DASH = 4.dp
 private val LIFT = 4.dp

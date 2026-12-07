@@ -27,7 +27,7 @@ import kotlin.math.sin
 @Composable
 fun Plume(
     modifier: Modifier = Modifier,
-    size: Dp = SIZE,
+    size: Dp = PEN_SIZE,
 ) {
     val phase = idlePhase(PERIOD_MS)
     Box(
@@ -101,7 +101,7 @@ private fun plumePaths(w: Float): PlumePaths {
     )
 }
 
-private val SIZE = 40.dp
+private val PEN_SIZE = 40.dp
 private val SCRIBBLE_X = 5.dp
 private val SCRIBBLE_Y = 2.dp
 private const val ROCK = 4f
