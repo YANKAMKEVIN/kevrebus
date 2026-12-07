@@ -70,10 +70,10 @@ fun EtiquetteCahier(
 private fun Ligne(line: LigneEtiquette) {
     Row(
         Modifier.fillMaxWidth().pointilles(),
-        verticalAlignment = Alignment.Bottom,
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        Text("${line.label} :", style = RebusTheme.type.label, modifier = Modifier.padding(bottom = Spacing.xs))
+        Text("${line.label} :", style = RebusTheme.type.label, modifier = Modifier.padding(top = LABEL_DROP))
         Text(line.value, style = RebusTheme.type.heading, maxLines = 2, modifier = Modifier.weight(1f, fill = false))
     }
 }
@@ -108,3 +108,6 @@ private val FRAME = 3.dp
 private val FRAME_GAP = 7.dp
 private val SHADOW = 6.dp
 private val DOT = 1.5.dp
+
+/** Abaisse l'intitulé imprimé sur la ligne d'écriture de la première ligne manuscrite. */
+private val LABEL_DROP = 9.dp
