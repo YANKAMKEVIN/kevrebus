@@ -8,21 +8,21 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevrebus.resources.Res
-import dev.kevin.kevrebus.resources.fredoka_bold
-import dev.kevin.kevrebus.resources.fredoka_semibold
 import dev.kevin.kevrebus.resources.nunito_bold
 import dev.kevin.kevrebus.resources.nunito_extrabold
 import dev.kevin.kevrebus.resources.nunito_regular
+import dev.kevin.kevrebus.resources.schoolbell_regular
 import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie : Schoolbell, l'écriture d'écolier au stylo-plume, pour les titres, les boutons, les
+ * chiffres et les tuiles ; Nunito pour le texte courant. Schoolbell n'a qu'une graisse : jamais de
+ * gras synthétique. Hors alphabet latin, la police du système prend le relais.
  */
 @Immutable
 data class RebusTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Titres d'émotion (victoire, échec) et nom du cahier sur l'étiquette. */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -38,72 +38,28 @@ data class RebusTypography(
 
 @Composable
 fun rebusTypography(): RebusTypography {
-    val roundLatin =
-        FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
-        )
+    val handLatin = FontFamily(Font(Res.font.schoolbell_regular, FontWeight.Normal))
     val sansLatin =
         FontFamily(
             Font(Res.font.nunito_regular, FontWeight.Normal),
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val round = scriptAware(roundLatin)
+    val hand = scriptAware(handLatin)
     val sans = scriptAware(sansLatin)
+    val ink = CahierColors.Encre
+    val soft = CahierColors.EncreClaire
     return RebusTypography(
-        display =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 40.sp,
-                lineHeight = 44.sp,
-                color = RebusColors.Gold,
-            ),
-        title =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 32.sp,
-                color = RebusColors.Ink,
-            ),
-        heading =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
-                color = RebusColors.Ink,
-            ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = RebusColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = RebusColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = RebusColors.Ink),
-        bodyStrong =
-            TextStyle(
-                fontFamily = sans,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-                color = RebusColors.Ink,
-            ),
-        label =
-            TextStyle(
-                fontFamily = sans,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp,
-                lineHeight = 16.sp,
-                color = RebusColors.InkSoft,
-            ),
-        caption =
-            TextStyle(
-                fontFamily = sans,
-                fontWeight = FontWeight.Normal,
-                fontSize = 12.sp,
-                lineHeight = 15.sp,
-                color = RebusColors.InkSoft,
-            ),
-        board = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, color = RebusColors.Ink),
+        display = TextStyle(fontFamily = hand, fontSize = 44.sp, lineHeight = 48.sp, color = ink),
+        title = TextStyle(fontFamily = hand, fontSize = 30.sp, lineHeight = 34.sp, color = ink),
+        heading = TextStyle(fontFamily = hand, fontSize = 23.sp, lineHeight = 27.sp, color = ink),
+        button = TextStyle(fontFamily = hand, fontSize = 26.sp, lineHeight = 28.sp, color = ink),
+        number = TextStyle(fontFamily = hand, fontSize = 22.sp, lineHeight = 24.sp, color = ink),
+        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = ink),
+        bodyStrong = TextStyle(fontFamily = sans, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, lineHeight = 22.sp, color = ink),
+        label = TextStyle(fontFamily = sans, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp, color = soft),
+        caption = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 15.sp, color = soft),
+        board = TextStyle(fontFamily = hand, color = ink),
     )
 }
 

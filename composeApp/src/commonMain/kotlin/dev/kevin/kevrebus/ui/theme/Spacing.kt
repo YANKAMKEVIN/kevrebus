@@ -36,6 +36,7 @@ object Dimens {
     val mascot = 150.dp
     val mascotBig = 190.dp
     val stamp = 64.dp
+    val stampStar = 36.dp
     val progressBar = 14.dp
     val hand = 54.dp
     val messageStrip = 80.dp
