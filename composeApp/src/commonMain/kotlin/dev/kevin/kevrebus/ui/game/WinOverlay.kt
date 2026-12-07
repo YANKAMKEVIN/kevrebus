@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.min
 import dev.kevin.kevrebus.domain.campaign.Campaign
 import dev.kevin.kevrebus.domain.model.Rebus
@@ -64,6 +66,7 @@ import dev.kevin.kevrebus.ui.components.Mascot
 import dev.kevin.kevrebus.ui.components.Mood
 import dev.kevin.kevrebus.ui.components.Panel
 import dev.kevin.kevrebus.ui.components.ProgressPill
+import dev.kevin.kevrebus.ui.components.isLowLandscape
 import dev.kevin.kevrebus.ui.text.label
 import dev.kevin.kevrebus.ui.text.meaningOf
 import dev.kevin.kevrebus.ui.text.originOf
@@ -110,36 +113,61 @@ fun WinOverlay(
         if (animated) Confetti(Modifier.fillMaxSize())
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val screen = maxHeight
+            if (isLowLandscape(maxWidth, maxHeight)) {
+                // Téléphone couché : la copie corrigée à gauche, les boutons à droite, sous le pouce.
+                Row(Modifier.fillMaxSize().padding(Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+                    Copy(overlay, rebus, shown, screen, Modifier.weight(1f).fillMaxHeight())
+                    WinButtons(mode, onEvent, Modifier.weight(1f))
+                }
+                return@BoxWithConstraints
+            }
             val buttonTop = screen * BUTTON_AT
-            Column(
+            Copy(
+                overlay,
+                rebus,
+                shown,
+                screen,
                 Modifier
                     .fillMaxWidth()
                     .height(buttonTop)
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = Spacing.l)
                     .padding(top = Spacing.l, bottom = Spacing.s),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
-            ) {
-                val proverb = rebus.kind == RebusKind.PROVERB
-                Panel(Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                        val owl = if (proverb) Dimens.mascotTiny else Dimens.mascotSmall
-                        Mascot(Mood.CHEER, Modifier.size(min(owl, screen * MASCOT_SHARE)))
-                        // L'appréciation du maître, à l'encre rouge, soulignée à la règle.
-                        Text(
-                            stringResource(victoryTitle(overlay.title)),
-                            style = RebusTheme.type.title.copy(color = CahierColors.Rouge),
-                            modifier = Modifier.semantics { heading() }.padding(bottom = Spacing.xs).souligne(),
-                        )
-                    }
-                    Stars(overlay.stars, shown)
-                    Column(Modifier.fillMaxWidth().testTag("sens"), verticalArrangement = Arrangement.spacedBy(Spacing.s)) { Saying(rebus) }
-                }
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
-            }
+            )
             WinButtons(mode, onEvent, Modifier.align(Alignment.TopCenter).offset(y = buttonTop))
         }
+    }
+}
+
+/** La copie corrigée : l'appréciation, les tampons, la réponse et son sens, puis ce que la victoire rapporte. */
+@Composable
+private fun Copy(
+    overlay: Overlay.Won,
+    rebus: Rebus,
+    shown: Int,
+    screen: Dp,
+    modifier: Modifier,
+) {
+    Column(
+        modifier.verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+    ) {
+        val proverb = rebus.kind == RebusKind.PROVERB
+        Panel(Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                val owl = if (proverb) Dimens.mascotTiny else Dimens.mascotSmall
+                Mascot(Mood.CHEER, Modifier.size(min(owl, screen * MASCOT_SHARE)))
+                // L'appréciation du maître, à l'encre rouge, soulignée à la règle.
+                Text(
+                    stringResource(victoryTitle(overlay.title)),
+                    style = RebusTheme.type.title.copy(color = CahierColors.Rouge),
+                    modifier = Modifier.semantics { heading() }.padding(bottom = Spacing.xs).souligne(),
+                )
+            }
+            Stars(overlay.stars, shown)
+            Column(Modifier.fillMaxWidth().testTag("sens"), verticalArrangement = Arrangement.spacedBy(Spacing.s)) { Saying(rebus) }
+        }
+        Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
     }
 }
 

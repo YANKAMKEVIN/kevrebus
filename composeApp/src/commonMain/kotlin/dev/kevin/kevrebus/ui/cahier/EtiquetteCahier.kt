@@ -74,7 +74,7 @@ private fun Ligne(line: LigneEtiquette) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         Text("${line.label} :", style = RebusTheme.type.label, modifier = Modifier.padding(bottom = Spacing.xs))
-        Text(line.value, style = RebusTheme.type.heading, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+        Text(line.value, style = RebusTheme.type.heading, maxLines = 2, modifier = Modifier.weight(1f, fill = false))
     }
 }
 
